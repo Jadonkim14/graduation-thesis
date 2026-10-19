@@ -1,0 +1,26 @@
+services:
+  vllm-server:
+    image: vllm/vllm-openai:latest
+    container_name: vllm-server
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    ports:
+      - "8000:8000"
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    shm_size: '16gb'
+    environment:
+      - VLLM_ATTENTION_BACKEND=XFORMERS  # 必保留，T4 不支持 PagedAttention 的某些新特性
+      - NCCL_P2P_DISABLE=1               # T4 在某些环境下 P2P 通信不稳定，建议禁用
+    command: >
+      Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4
+      --runner pooling
+      --max-model-len 16384
+      --gpu-memory-utilization 0.9
+      --dtype float16
+    restart: always

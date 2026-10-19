@@ -1,0 +1,33 @@
+services:
+  vllm-server:
+    image: vllm/vllm-openai:latest
+    container_name: vllm-server
+    runtime: nvidia # Ensures the NVIDIA container toolkit is used
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    ports:
+      - "8000:8000"
+    volumes:
+      # Map host HuggingFace cache to prevent re-downloading models
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    # Required for efficient GPU inter-process communication
+    shm_size: '16gb'
+    environment:
+      - HF_TOKEN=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
+      # Disabling P2P is often necessary on cloud VMs or older architectures for stability
+      #- NCCL_P2P_DISABLE=1
+      # Recommended for modern GPUs to use FlashAttention
+      #- VLLM_ATTENTION_BACKEND=FLASH_ATTN
+    command: >
+      --model Qwen/Qwen2.5-7B-Instruct
+      --max-model-len 32768
+      --gpu-memory-utilization 0.95
+      --dtype float16
+      --trust-remote-code
+      --enforce-eager
+    restart: always
