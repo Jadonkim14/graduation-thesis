@@ -23,7 +23,7 @@ Energy Consumption Modeling
 Token-based Cost Estimation
             ↓
 TCES Scheduling
-````
+```
 
 이전 연구는 대규모 언어 모델(LLM) 추론 환경에서
 서비스 품질을 유지하면서 전력 비용과 탄소배출을 줄이는 것을 목표로 한다.
@@ -41,22 +41,28 @@ TCES Scheduling
 graduation-thesis/
 ├── README.md
 ├── previous-work/
+│   ├── README.md
 │   ├── 01_overview.md
-│   ├── 02_terms.md
 │   ├── 03_questions.md
 │   ├── 04_limitations-and-extensions.md
-│   └── notes-by-section/
+│   ├── thesis-analysis/
+│   ├── code-analysis/
+│   │   └── HwGauge/
+│   └── 참고논문 PDF
 ├── src/
-├── experiments/
-└── docs/
+└── experiments/
 ```
+
+선행연구 자료와 읽는 순서는 [previous-work 안내](previous-work/README.md)를 참고합니다.
 
 ## Current Status
 
 * Previous thesis received
 * Reading and analyzing previous work
 * Organizing key concepts and questions
-* Waiting for previous source code
+* Previous source materials received on 2026-10-19
+* Reviewed 12 core files for GPU monitoring and inference energy measurement
+* Build and execution validation not completed
 * Research topic not finalized yet
 
 ## Research Process

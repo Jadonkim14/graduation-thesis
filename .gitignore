@@ -2,3 +2,7 @@
 # Bundled Prometheus binaries
 previous-work/code-analysis/HwGauge/deploy/prometheus/prometheus
 previous-work/code-analysis/HwGauge/deploy/prometheus/promtool
+
+# Local analysis artifacts
+/.local-analysis/
+/docs/code-reading-notes.md
