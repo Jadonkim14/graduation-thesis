@@ -7,7 +7,6 @@ This repository documents my undergraduate thesis research on energy-aware sched
 - Reviewed the prior thesis and documented its hardware monitoring, energy modeling, and TCES scheduling methods.
 - Reviewed the HwGauge data collection and inference energy measurement code. Verified that the system collector records memory metrics to CSV under WSL.
 - Ran QEMU live migration experiments on a single WSL2 host. During the CPC simulated inference experiment, the client received the end-of-stream marker on the original HTTP connection after migration, without resending the request.
-- Investigating how TCES assigns requests to inference workers with different processing speeds. Reproducing the TCES experiments requires access to the scheduler code and suitable hardware.
 
 ## Repository Guide
 
