@@ -1,10 +1,54 @@
 # 교수님 전달 코드 읽기 노트
 ## 학습 범위
 
-- 대상: 10월 19일 받은 previous-work/code-analysis/HwGauge/ 자료.
+- 대상: 10월 19일 받은 `previous-work/code-analysis/HwGauge/` 자료.
 - 목적: 요청 한 건이 처리되고 전력 데이터가 에너지 CSV로 기록되는 흐름을 코드와 연결해 설명하기.
-- 12개 파일의 핵심 경로를 코드와 대화로 한 차례 살펴봤다. 빌드·실행·수정 검증은 하지 않았다.
-- 파일 수보다 구성요소의 역할, 호출 관계, 데이터 흐름을 이해하는 데 집중한다.
+- GPU 중심 핵심 경로 12개를 읽고, 2026-10-30에 CPU·NPU 수집기로 범위를 넓혔다.
+
+分析对象是10月19日收到的 `previous-work/code-analysis/HwGauge/` 资料。目的是结合代码，说明一条请求从处理到功率数据转换为能耗并记录到 CSV 文件的流程。已阅读以 GPU 为中心的12个核心路径相关文件，并于2026年10月30日将分析范围扩展至 CPU 和 NPU 采集器。
+
+## 总结
+
+这份笔记分析了在推理请求处理期间采集硬件指标，并利用功率数据计算能耗的代码流程。
+
+### 1. 推理请求与能耗计算
+
+1. 基准测试程序 [sweep_benchmark.py](HwGauge/deploy2/sweep_benchmark.py) 改变输入、输出 Token 的长度，发送推理请求。
+2. 代理程序 [vllm_proxy.py](HwGauge/deploy2/vllm_proxy.py) 将请求转发给 vLLM，并记录请求的开始和结束时间。
+3. vLLM 运行模型，返回推理结果和 Token 使用量。[vLLM 运行配置](HwGauge/deploy2/docker-compose.yml)
+4. 代理程序从 Prometheus 查询请求时间区间内的 GPU 功率数据，对功率 W 关于时间进行积分，计算能耗 J，并尝试将结果保存到 CSV 文件中。[能耗测量分析](05_energy-measurement.md)
+
+### 2. HwGauge 的硬件指标采集
+
+HwGauge 按以下顺序查询设备并输出结果。
+
+> main.cpp → Exposer → DeviceCollector → 设备查询 → 输出到 Prometheus、CSV 等
+
+- [main.cpp](https://github.com/cocodechen/HwGauge/blob/97472c09bc41714338fd16b5563177bbd5760923/HwGauge/main.cpp) 读取配置并注册 CPU、GPU、NPU 等采集器。
+- [Exposer](https://github.com/cocodechen/HwGauge/blob/97472c09bc41714338fd16b5563177bbd5760923/HwGauge/Exposer/Exposer.cpp) 按指定周期调用已注册的采集器。
+- [DeviceCollector](https://github.com/cocodechen/HwGauge/blob/97472c09bc41714338fd16b5563177bbd5760923/HwGauge/Collector/Base/DeviceCollector.hpp) 接收设备查询结果，并将其传递给输出模块。
+- Prometheus 定期获取已暴露的指标，并按时间顺序保存。[Prometheus 配置](HwGauge/deploy2/prometheus.yml)
+- [HwGauge 采集流程分析](03_collection-flow.md)
+
+### 3. 各设备的采集方式
+
+| 设备 | 查询方法 | 主要指标 | 相关代码 |
+|---|---|---|---|
+| GPU | NVIDIA NVML | 利用率、频率、功率、温度 | [NVML.cpp](https://github.com/cocodechen/HwGauge/blob/97472c09bc41714338fd16b5563177bbd5760923/HwGauge/Collector/GPUCollector/NVML.cpp) |
+| CPU | Intel PCM | 利用率、频率、CPU 和 DRAM 功率、内存带宽 | [PCM.cpp](https://github.com/cocodechen/HwGauge/blob/97472c09bc41714338fd16b5563177bbd5760923/HwGauge/Collector/CPUCollector/PCM.cpp) |
+| NPU | Ascend DCMI | 处理单元利用率和频率、HBM、芯片功率、温度 | [NPUImpl.cpp](https://github.com/cocodechen/HwGauge/blob/97472c09bc41714338fd16b5563177bbd5760923/HwGauge/Collector/NPUCollector/NPUImpl.cpp) |
+
+CPU 通过两个时间点的累计能耗之差 ÷ 经过的时间计算平均功率。GPU 和 NPU 则对查询到的功率值进行单位转换后使用。[硬件指标采集与输出](04_hardware-and-output.md)
+
+### 4. 分析中确认的事项
+
+- 代理程序的 request_data 中缺少保存 CSV 所需的输入、输出 Token 信息。通过静态代码分析发现，该路径会发生 KeyError。
+- 代理程序使用 Prometheus 查询结果中的第一个时间序列。如果有多个 GPU，需要确认该数据是否来自实际执行推理的 GPU。
+- GPU 和 NPU 测量失败时使用的 -1 值可能被计入功率总和，或直接写入 Prometheus 指标。
+- HwGauge 的测量周期与 Prometheus 的查询周期分别设置。即使 Prometheus 频繁查询，如果 HwGauge 尚未更新数据，获取到的值也可能重复。[能耗测量分析](05_energy-measurement.md)
+
+GPU、CPU、NPU 采集和推理能耗计算目前处于代码阅读与分析阶段。另外，已在 WSL 中运行系统采集器，确认内存指标能够记录到 CSV 文件中。[系统采集器运行记录](system-collector-validation.md)
+
 ## 전체 구성
 ```text
 [추론 요청·응답]
@@ -43,7 +87,7 @@ Prometheus ← 프록시가 요청 시작~종료 구간의 전력 조회
 | 11 | HwGauge-Ascend/HwGauge/Collector/GPUCollector/NVML.cpp | 실제 하드웨어 조회 |
 | 12 | HwGauge-Ascend/HwGauge/Collector/GPUCollector/GPUPrometheus.cpp | GPU 값을 Prometheus 지표로 출력 |
 
-교수님 전달 폴더 기준으로 총 12개이며, 모두 코드와 노트로 한 차례 살펴봤다. 실행 검증은 아직 하지 않았다.
+위 표는 처음 읽은 GPU 중심 핵심 경로 12개다. 아래 CPU·NPU 절은 이후 확장해서 읽은 범위다.
 
 ## sweep_benchmark.py
 
@@ -113,15 +157,6 @@ run_sweep()은 요청 전송 전에 프롬프트를 미리 만들어 둔다. 따
 무작위 Token ID 생성 → decode()로 문자열 변환 → encode()로 다시 토큰화 → actual과 목표 비교·조정.
 
 문자열로 바꿨다가 다시 토큰화하면 개수가 달라질 수 있다. len(text)는 문자 수이며, 비교해야 할 Token 수는 actual이다.
-### 주의할 점
-
-- 최대 20회 시도해도 목표 길이에 도달하지 못하면 마지막 문자열을 그대로 출력한다. 함수 이름과 달리 목표 Token 수를 항상 보장하지 않는다.
-- 준비 단계에서 확인한 Token 수와 서버가 보고한 실제 입력 Token 수가 같다고 가정하지 않는다.
-- 실제 Token 수를 출력하지만 목표와의 일치를 자동 판정하거나 불일치 시 재시도하지 않는다.
-- 3초 대기는 고정 시간이다. 실제 GPU가 유휴 상태인지 검사하지 않는다.
-- 현재 반복 횟수가 1이므로 같은 조합의 측정 편차를 평가할 수 없다.
-- 마지막 완료 문구는 개별 요청 실패가 있어도 출력된다. 에너지 CSV 저장 성공을 확인하는 코드도 아니다.
-- 마지막 안내는 energy_results.csv와 약 15초를 언급한다. 실제 프록시는 llm_energy_data.csv에 기록을 시도하며 조회 전 2초 대기한다.
 ## vllm_proxy.py
 
 대상: `previous-work/code-analysis/HwGauge/deploy2/vllm_proxy.py`
@@ -185,7 +220,7 @@ Prometheus의 `/api/v1/query_range`에 GET 요청을 보낸다. `step=0.1`은 �
 ```python
 values = result["data"]["result"][0]["values"]
 ```
-여러 시계열 중 첫 번째 것만 선택한다. 여러 GPU·노드의 값이 반환되면 실제 추론 대상인지 확인해야 한다.
+조회 응답에서 첫 번째 시계열의 샘플을 가져온다.
 
 각 샘플에서 시각과 전력값을 분리한다. `timestamps`의 단위는 초, `powers`의 단위는 W다.
 ### 6. 전력에서 에너지 계산
@@ -201,21 +236,12 @@ values = result["data"]["result"][0]["values"]
 샘플이 2개 이상일 때는 첫 샘플부터 마지막 샘플까지만 적분한다. 요청이 10~15초이고 샘플이 10.2~14.8초에 있으면, 양끝의 빈 구간을 보완하지 않는다.
 
 평균 전력은 별도로 산술평균을 계산한다.
-### 7. CSV 저장과 확인한 오류
+### 7. CSV 저장
 
 `"a"`는 기존 파일 끝에 추가하는 모드이고, `writerow()`는 결과 한 행을 기록한다.
 
-하지만 저장 목록에서 다음 키를 읽는다.
+프록시의 저장 오류와 벤치마크의 검증 한계는 [에너지 측정 검토](05_energy-measurement.md)에 정리했다.
 
-현재 `request_data`에는 두 키가 없다. 따라서 해당 경로에서 먼저 `"prompt_tokens"`에 대한 `KeyError`가 발생하고, 결과 행은 기록되지 않는다. 정적 코드에서 확인한 문제이며 실행으로 재현하지는 않았다.
-### 주의할 점
-
-- **추론 응답 성공과 에너지 CSV 저장 성공은 별개다.**
-- 조회 실패·데이터 없음에도 에너지와 평균 전력을 `0.0`으로 반환하므로 실제 0과 구분되지 않는다.
-- 조회 결과의 첫 번째 시계열만 사용한다.
-- 적분 경계의 빈 구간을 보완하지 않는다.
-- 유휴 전력을 차감하지 않는다.
-- 백그라운드 작업이 끝나기 전에 프로세스가 종료되면 기록이 누락될 수 있다.
 ## prometheus.yml
 
 대상: `previous-work/code-analysis/HwGauge/deploy2/prometheus.yml`
@@ -1060,7 +1086,6 @@ powerUsageFamily->Add(labels).Set(metric.powerUsage);
 
 - **Registry, 지표를 노출하는 HTTP 서버, 시계열을 저장하는 Prometheus 서버는 역할이 다르다.**
 - 이 파일은 GPU별 지표를 만들며 전체 GPU 전력을 합산하지 않는다.
-- 프록시가 조회 결과의 첫 번째 시계열만 사용하면, 여러 GPU 중 어느 값을 선택했는지 확인해야 한다.
 - 측정 실패를 나타내는 `-1.0`을 걸러내는 코드가 없다. 전달된 값이 그대로 Gauge에 설정된다.
 - 장치 목록과 측정값 목록의 순서·개수가 대응한다고 가정한다.
 - 27줄·33줄의 주석은 실제 등록 지표와 맞지 않는다. 실제 동작은 `Name()`과 `Set()`을 기준으로 읽는다.
@@ -1087,3 +1112,260 @@ Prometheus 서버
 프록시
   → 요청 시간 구간 조회·적분·CSV 저장 시도
 ```
+
+## CPU 수집기 — GPU와 비교 (2026-10-30)
+
+대상: `HwGauge-Ascend/HwGauge/Collector/CPUCollector/`.
+줄 번호는 교수님 전달 원본 기준이다. Intel PCM 기반 코드를 읽었으며 CPU 수집기 빌드·실행은 하지 않았다.
+
+### 1. 공통 구조와 파일 역할
+
+```text
+main.cpp → Exposer → DeviceCollector
+  → PCM.labels(): CPU 소켓 목록
+  → PCM.sample(): 카운터 조회·구간별 계산
+  → CPUMetrics → 활성화된 출력
+```
+
+| 파일 | 역할 | 주요 줄 |
+|---|---|---|
+| CPUCollector.hpp | CPU 데이터·조회·출력 타입 연결 | 33~35 |
+| CPUMetrics.hpp | 소켓 식별 정보·측정값 정의 | 13~31 |
+| PCM.hpp | 인터페이스·이전 상태 보관 | 19~57 |
+| PCM.cpp | 초기화·소켓 목록·구간별 계산 | 71~305 |
+| CPUPrometheus.cpp | Prometheus 지표 등록·갱신 | 12~76 |
+
+GPU의 NVML 자리에 CPU의 PCM을 연결한다. 공통 반복·출력 흐름은 DeviceCollector가 담당한다.
+CPUCollector.hpp 3줄은 `HWGAUGE_USE_INTEL_PCM` 빌드 조건, 15~31줄은 출력 타입 선택, 39~54줄은 터미널 출력이다.
+59~65줄에서는 CPU 전력과 DRAM 전력을 각각 `sharedPower.cpu_power`, `sharedPower.memory_power`에 합산한다.
+GPU에 별도 메모리 전력 항목이 없다는 사실이 GPU 메모리가 전력을 소비하지 않는다는 뜻은 아니다.
+
+### 2. CPUMetrics.hpp — 측정 항목
+
+CPULabel의 index는 이 구현에서 CPU 소켓 인덱스다. 논리 코어별 목록이 아니다.
+
+| 항목 | 의미·단위 |
+|---|---|
+| cpuUtilization | CPU 이용률 (%) |
+| cpuFrequency | 활성 구간 평균 주파수 (MHz) |
+| c0Residency, c6Residency | 패키지 C0·C6 상태 체류 비율 (%) |
+| powerUsage | 구간 평균 CPU 전력 (W) |
+| memoryReadBandwidth, memoryWriteBandwidth | 읽기·쓰기 대역폭 (MB/s) |
+| memoryPowerUsage | 구간 평균 DRAM 전력 (W) |
+| temperature | 온도 (°C) |
+
+C0는 활동 상태, C6는 깊은 절전 상태다. 체류 비율과 CPU 이용률을 같은 개념으로 취급하지 않는다.
+
+### 3. PCM.hpp·PCM.cpp — 초기화와 기준 상태
+
+PCM.hpp 30~33줄은 name(), labels(), sample() 인터페이스다.
+36~42줄은 초기화 여부, PCM 포인터, beforeState, afterState, beforeTime을 보관한다.
+
+| PCM.cpp 줄 | 동작 |
+|---|---|
+| 18~20 | 생성자에서 PCM·온도 센서 초기화 |
+| 73~95 | PCM 객체 획득·카운터 설정·권한/PMU 오류 처리 |
+| 97~103 | 초기화 성공 표시·최초 기준 상태와 시각 저장 |
+| 205~219 | 소켓 수만큼 인덱스·CPU 이름을 라벨로 생성 |
+| 23~25, 106~112 | 소멸 시 PCM 정리 |
+
+beforeState는 다음 측정과 비교할 기준 카운터 상태다. 누적 에너지·전송량의 두 시점 차이로 해당 구간의 소비량·전송량을 계산한다.
+
+### 4. PCM.cpp — sample() 구간 계산
+
+- 228~233줄: 현재 상태·시각 조회, 경과 시간(초) 계산.
+- 242~246줄: 소켓별 이전·현재 상태 선택.
+- 250~258줄: PCM 함수가 반환한 이용률·C-state 비율에 100을 곱하고 주파수를 MHz로 변환.
+- 261~265줄: 구간 에너지 차이(J) ÷ 경과 시간(s)으로 평균 전력(W) 계산.
+- 267~271줄: 구간 전송량(B) ÷ 1e6 ÷ 경과 시간으로 MB/s 계산.
+- 273줄: 온도 조회.
+- 302~303줄: 정상 경로에서 현재 상태·시각을 다음 회차 기준으로 저장.
+
+예: 2초 동안 100J 소비 → 50W. 2초 동안 200,000,000B 읽기 → 100MB/s.
+12초와 14초 상태를 비교한 뒤 다음에는 14초 상태를 기준으로 삼는다.
+모든 항목을 직접 경과 시간으로 나누는 것은 아니다. 이용률·C-state 비율은 해당 PCM 함수의 계산 결과를 사용한다.
+
+### 5. 재설정과 온도
+
+**카운터 재설정: PCM.cpp 280~299줄, 116~134줄.**
+CPU 이용률이 1%를 넘는 소켓이 있는데 모든 소켓의 읽기·쓰기 전송량이 0인 상태가 연속 50회면 resetPCM()을 호출한다.
+카운터 이상을 의심하는 기준이며 실제 고장 확정은 아니다. 50회는 50초로 고정된 시간이 아니다.
+재설정 성공 시 128~130줄에서 기준 상태·시각을 다시 저장한다. 초기화된 카운터를 이전 카운터와 비교하면 잘못된 차이가 생기기 때문이다.
+293줄에서는 이미 계산한 이번 회차 결과를 그대로 반환한다. 재설정 실패 시 125줄은 오류 로그만 남긴다.
+
+**온도: PCM.cpp 136~200줄.**
+Linux /sys/class/hwmon에서 Package id X 라벨에 대응하는 온도 파일을 찾는다.
+196줄에서 값을 1000으로 나눠 °C로 변환하며, 파일을 찾거나 읽지 못하면 200줄에서 -1.0을 반환한다.
+GPU는 NVML에서 온도를 조회한다는 차이가 있다.
+
+### 6. CPUPrometheus.cpp
+
+| 등록 줄 | 지표 이름 |
+|---|---|
+| 12~15 | cpu_utilization_percent |
+| 17~20 | cpu_frequency_mhz |
+| 22~25 | cpu_c0_residency_percent |
+| 27~30 | cpu_c6_residency_percent |
+| 32~35 | cpu_power_usage_watts |
+| 37~40 | memory_read_bandwidth_mbps |
+| 42~45 | memory_write_bandwidth_mbps |
+| 47~50 | memory_power_usage_watts |
+
+64~65줄의 라벨은 소켓 index와 CPU name이다. 69~76줄은 Add(labels).Set(value)로 값을 갱신한다.
+대역폭 이름의 mbps와 달리 실제 계산·Help의 단위는 MB/s(바이트/초)다.
+온도는 수집하지만 이 파일에는 온도 지표 등록·갱신이 없다.
+
+### 확인할 점
+
+- sample()에서 경과 시간이 0 이하인지 확인하는 방어 코드가 보이지 않는다.
+- PCM 재설정 실패 후 복구 동작은 추가 검토·실행 검증이 필요하다.
+- 이 코드는 Intel PCM 기반이다. 현재 AMD·WSL 환경에서 CPU 수집기를 검증했다고 기록하지 않는다.
+
+## NPU 수집기 — GPU·CPU와 비교 (2026-10-30)
+
+대상: `HwGauge-Ascend/HwGauge/Collector/NPUCollector/`.
+Ascend DCMI 기반 코드를 읽었으며 NPU 장비에서 빌드·실행하지 않았다.
+
+### 1. 전체 흐름과 파일 역할
+
+```text
+main.cpp 148줄: NPUCollector 등록 (빌드 조건 충족 시)
+  → Exposer → DeviceCollector
+  → NPUImpl.labels(): 카드·장치 목록
+  → NPUImpl.sample(): 장치별 조회
+  → NPUMetrics → 활성화된 출력
+```
+
+| 파일 | 역할 | 주요 줄 |
+|---|---|---|
+| NPUCollector.hpp | 공통 수집기에 NPU 조회·출력 타입 연결 | 34~36 |
+| NPUMetrics.hpp | 장치 식별 정보·측정값 정의 | 13~51 |
+| NPUImpl.hpp | 초기화·장치 목록·측정 인터페이스 | 15~28 |
+| NPUImpl.cpp | DCMI 조회·단위 변환·실패 처리 | 15~225 |
+| NPUPrometheus.cpp | 지표 등록·장치별 값 갱신 | 14~138 |
+| NPUCsvLogger.cpp | CSV 파일명·열·행 구성 | 9~66 |
+
+### 2. NPUCollector.hpp·NPUMetrics.hpp
+
+NPUCollector.hpp 3줄은 HWGAUGE_USE_NPU 빌드 조건이다.
+34~36줄은 DeviceCollector에 NPULabel, NPUMetrics, NPUImpl과 출력 타입들을 연결한다.
+40~70줄은 터미널 출력, 74~79줄은 chip_power를 sharedPower.npu_power에 합산하는 부분이다.
+
+NPUMetrics.hpp 13~19줄의 라벨은 card_id, device_id, chip_type, chip_name이다.
+카드 목록을 구한 뒤 카드 안의 장치를 순회하는 구현이라 카드·장치 ID를 함께 사용한다.
+
+| 분류 | 측정 항목 | 단위 |
+|---|---|---|
+| 처리부 주파수 | freq_aicore, freq_aicpu, freq_ctrlcpu | MHz |
+| 처리부 이용률 | util_aicore, util_aicpu, util_ctrlcpu, util_vec | % |
+| HBM 용량 | mem_total_mb, mem_usage_mb | 코드 표기 MB |
+| 메모리 사용률·대역폭 이용률 | util_mem, util_membw | % |
+| 메모리 주파수 | freq_mem | MHz |
+| 칩 전력 | chip_power | W |
+| 환경·상태 | temperature, voltage, health | °C·V·상태 코드 |
+
+AICPU·CtrlCPU는 NPU 내부 처리부의 지표이며, 호스트 CPU를 조회하는 PCM과 구분한다.
+HBM은 NPU 장치 메모리다. 코드 주석의 片上内存만 보고 칩 내부 SRAM으로 이해하지 않는다.
+CPU 대역폭은 MB/s이고 여기의 util_membw는 %이므로 단위도 구분한다.
+
+### 3. NPUImpl.cpp — 초기화·장치 탐색
+
+- 15~19줄: dcmi_init() 실패 시 FatalError 발생.
+- 21~24줄: 수집기 이름 npu 반환.
+- 32~34줄: 카드 목록 조회 실패 또는 카드 수 0이면 FatalError 발생.
+- 43~47줄: 카드별 장치 정보 조회 실패 시 경고 후 해당 카드 건너뜀.
+- 50~73줄: 장치별 칩 정보 조회·라벨 추가. 칩 정보 실패 시 종류·이름은 빈 문자열.
+- 79~90줄: 라벨마다 collect_single_device_metric() 호출·결과 목록에 추가.
+
+### 4. NPUImpl.cpp — 실제 조회·변환
+
+| 호출 줄 | 조회 대상 | 결과를 받는 변수 |
+|---|---|---|
+| 98 | AICore 주파수 정보 | aicore |
+| 107 | AICPU 주파수 정보 | aicpu |
+| 116 | CtrlCPU 주파수 | freq_ctrlcpu |
+| 128, 137, 146, 155 | 각 처리부 이용률 | util_aicore 등 |
+| 165 | HBM 메모리 정보 | hbm_info |
+| 187 | 전력 | power |
+| 198 | 건강 상태 | health |
+| 208 | 온도 | temperature |
+| 218 | 전압 | voltage |
+
+PCM처럼 이 클래스에서 이전·현재 누적 카운터를 보관해 차이를 계산하지 않는다.
+DCMI 반환 데이터를 사용해 계산·단위 변환한다. API 내부의 측정·평균 주기까지 이 코드로 확인한 것은 아니다.
+
+- 171줄: 사용 메모리 ÷ 전체 메모리 × 100으로 메모리 사용률 계산.
+- 188줄: power / 10.0을 chip_power에 저장. 코드상 W 단위 변환.
+- 219줄: voltage / 100.0을 voltage 항목에 저장. 코드상 V 단위 변환.
+
+예: 전력 반환값 1250 → 이 코드는 125W로 기록한다. /10.0은 시간으로 나누는 계산이 아니다.
+
+### 5. ret과 측정값의 차이
+
+NPUImpl.cpp 186~192줄:
+
+```cpp
+int power = 0;
+ret = dcmi_get_device_power_info(card, device, &power);
+if (ret == NPU_OK) metric.chip_power = (double)power / 10.0;
+else metric.chip_power = -1;
+```
+
+| 대상 | 역할 |
+|---|---|
+| ret | 이번 API 호출의 성공·실패 코드 |
+| &power | 조회한 전력값을 기록할 변수의 주소 |
+| power | API가 기록한 원래 전력값 |
+| metric.chip_power | 성공 여부 확인·단위 변환 후 보관하는 측정값 |
+
+다음 온도 조회에서는 ret을 온도 조회의 결과 코드로 덮어쓴다.
+온도값은 temperature에 받고 metric.temperature에 저장하므로 전력과 섞이지 않는다.
+NPU_OK는 11줄에서 0으로 정의한다. ret 하나에 모든 측정값을 모으는 구조가 아니다.
+
+### 6. 실패값과 확인할 문제
+
+대부분의 항목은 조회 실패 시 경고와 함께 -1을 저장한다.
+health는 unsigned 형식이며 202줄에서 0xFFFFFFFF를 실패 표시로 사용한다.
+
+| 위치 | 확인 내용 |
+|---|---|
+| NPUImpl.cpp 170줄 | 전체 메모리보다 사용량이 크면 예외를 던지나 오류 문구는 반대 의미 |
+| NPUImpl.cpp 171줄 | 전체 용량이 0인지 확인하지 않고 나눗셈 |
+| NPUCollector.hpp 78줄 | 전력 실패값 -1도 합계에 더함 |
+| NPUPrometheus.cpp 133줄 | 전력 실패값 -1도 그대로 Gauge에 기록 |
+
+-1W는 유효한 전력으로 합산·적분하면 안 된다. 합계·에너지가 왜곡될 수 있다.
+위 내용은 정적 분석이며 수정·재현 검증을 마쳤다는 뜻은 아니다.
+
+### 7. Prometheus·CSV 출력
+
+NPUPrometheus.cpp 14~96줄은 지표 등록, 99~140줄은 값 갱신이다.
+110~111줄의 라벨은 card_id, device_id다.
+
+| 항목 | 지표 이름 | 등록 줄 |
+|---|---|---|
+| 칩 전력 | npu_chip_power_watts | 77~80 |
+| AICore 이용률 | npu_aicore_utilization_percent | 30~33 |
+| 메모리 사용률 | npu_memory_utilization_percent | 61~64 |
+| 온도 | npu_temperature_celsius | 88~91 |
+
+133줄의 Add(labels).Set(metric.chip_power)는 해당 장치 지표를 찾아 값을 설정한다.
+Add()가 전력 합산을 하는 것은 아니다. CPU·GPU 출력과 달리 여기에는 온도 지표도 있다.
+
+NPUCsvLogger.cpp 11~13줄은 .csv 앞에 _npu를 삽입하고, 16줄은 기존 행 뒤에 추가하는 모드로 파일을 연다.
+예: metrics.csv → metrics_npu.csv. 25~30줄은 열 이름, 33~66줄은 행 구성이다.
+HwGauge의 주기적 장치 측정 CSV이며 프록시가 만드는 요청별 에너지 CSV와 구분한다.
+
+## GPU·CPU·NPU 비교 요약
+
+| 구분 | GPU | CPU | NPU |
+|---|---|---|---|
+| 조회 구현 | NVML | PCM | NPUImpl |
+| 외부 인터페이스 | NVIDIA NVML | Intel PCM | Ascend DCMI |
+| 장치 구분 | GPU 인덱스 | CPU 소켓 인덱스 | 카드 ID + 장치 ID |
+| 전력 처리 | 조회값을 W로 변환 | 에너지 차이 ÷ 경과 시간 | 조회값을 W로 변환 |
+| 메모리 관련 특징 | 이용률·주파수 | DRAM 전력·읽기/쓰기 MB/s | HBM 용량·사용률·대역폭 이용률 |
+| 공유 전력 항목 | gpu_power | cpu_power, memory_power | npu_power |
+
+세 수집기는 공통 수집·출력 틀을 사용한다. 장치 특성과 조회 API가 제공하는 정보에 따라 항목·계산 방식이 달라진다.
+오늘 범위는 CPU·NPU 조회 구현과 주요 출력 연결까지다. DB·HTTP·클러스터 세부 구현은 별도 학습 범위다.

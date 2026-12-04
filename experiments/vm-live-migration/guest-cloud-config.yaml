@@ -1,0 +1,57 @@
+#cloud-config
+ssh_pwauth: false
+write_files:
+  - path: /etc/cpc-endpoints.yaml
+    permissions: '0644'
+    content: |
+      grid: http://127.0.0.1:9000
+      gateway: http://192.168.180.2:8080
+      controller: http://127.0.0.1:9300
+      sites:
+        sh: http://127.0.0.1:9101
+        gd: http://127.0.0.1:9102
+        gz: http://127.0.0.1:9103
+        nm: http://127.0.0.1:9104
+  - path: /etc/systemd/system/cpc-platform.service
+    permissions: '0644'
+    content: |
+      [Unit]
+      Description=CPC platform synthetic inference
+      Wants=network-online.target
+      After=network-online.target
+
+      [Service]
+      User=ubuntu
+      WorkingDirectory=/opt/cpc-platform
+      ExecStart=/opt/cpc-platform/.venv/bin/cpc up -s tests/data/scenario.yaml -e /etc/cpc-endpoints.yaml
+
+      [Install]
+      WantedBy=multi-user.target
+
+  - path: /usr/local/sbin/provision-cpc
+    permissions: '0755'
+    content: |
+      #!/bin/bash
+      set -euo pipefail
+      export DEBIAN_FRONTEND=noninteractive
+      apt-get update
+      apt-get install -y --no-install-recommends git python3-venv
+      install -d -o ubuntu -g ubuntu /opt/cpc-platform
+      runuser -u ubuntu -- git -C /opt/cpc-platform init
+      runuser -u ubuntu -- git -C /opt/cpc-platform -c http.version=HTTP/1.1 fetch --depth 1 https://github.com/X1ngChui/cpc-platform.git 28a8f8606b29ac48cd0b27d1be9dc62c9457496b
+      runuser -u ubuntu -- git -C /opt/cpc-platform checkout --detach FETCH_HEAD
+      cd /opt/cpc-platform
+      runuser -u ubuntu -- python3 -m venv .venv
+      runuser -u ubuntu -- .venv/bin/python -m pip install -e '.[dev]'
+      runuser -u ubuntu -- .venv/bin/python -c 'import sys; sys.path.insert(0, "tests"); from conftest import ensure_test_workload; ensure_test_workload()'
+      systemctl enable cpc-platform.service
+      touch /var/lib/cpc-guest-ready
+      echo 'CPC_GUEST_READY: provisioning complete'
+
+runcmd:
+  - [/bin/bash, -o, pipefail, -c, '/usr/local/sbin/provision-cpc 2>&1 | tee /dev/ttyS0']
+
+power_state:
+  mode: poweroff
+  delay: now
+  condition: [test, -f, /var/lib/cpc-guest-ready]

@@ -1,0 +1,12 @@
+version: 2
+ethernets:
+  provisioning:
+    match:
+      macaddress: '52:54:00:18:00:01'
+    dhcp4: true
+    optional: true
+  experiment:
+    match:
+      macaddress: '52:54:00:18:00:02'
+    addresses: [192.168.180.2/24]
+    optional: true

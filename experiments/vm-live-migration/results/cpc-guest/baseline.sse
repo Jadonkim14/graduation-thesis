@@ -1,0 +1,130 @@
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261133, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"role": "assistant", "content": "the"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261134, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " of and to in is that for it as with was on be by this are"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261134, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " from at or an the of and to in is that for it as with was"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261135, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " on be by this are from at or an the of and to in is that"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261135, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " for it as with was on be by this are from at or an the of"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261135, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " and to in is that for it as with was on be by this are from"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261136, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " at or an the of and to in is that for it as with was on"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261136, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " be by this are from at or an the of and to in is that for"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261137, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " it as with was on be by this are from at or an the of and"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261137, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " to in is that for it as with was on be by this are from at"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261138, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " or an the of and to in is that for it as with was on be"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261138, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " by this are from at or an the of and to in is that for it"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261138, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " as with was on be by this are from at or an the of and to"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261139, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " in is that for it as with was on be by this are from at or"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261139, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " an the of and to in is that for it as with was on be by"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261140, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " this are from at or an the of and to in is that for it as"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261140, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " with was on be by this are from at or an the of and to in"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261141, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " is that for it as with was on be by this are from at or an"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261141, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " the of and to in is that for it as with was on be by this"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261141, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " are from at or an the of and to in is that for it as with"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261142, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " was on be by this are from at or an the of and to in is"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261142, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " that for it as with was on be by this are from at or an the"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261143, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " of and to in is that for it as with was on be by this are"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261143, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " from at or an the of and to in is that for it as with was"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261143, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " on be by this are from at or an the of and to in is that"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261144, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " for it as with was on be by this are from at or an the of"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261144, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " and to in is that for it as with was on be by this are from"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261145, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " at or an the of and to in is that for it as with was on"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261145, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " be by this are from at or an the of and to in is that for"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261146, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " it as with was on be by this are from at or an the of and"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261146, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " to in is that for it as with was on be by this are from at"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261146, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " or an the of and to in is that for it as with was on be"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261147, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " by this are from at or an the of and to in is that for it"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261147, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " as with was on be by this are from at or an the of and to"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261148, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " in is that for it as with was on be by this are from at or"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261148, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " an the of and to in is that for it as with was on be by"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261149, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " this are from at or an the of and to in is that for it as"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261149, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " with was on be by this are from at or an the of and to in"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261149, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " is that for it as with was on be by this are from at or an"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261150, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " the of and to in is that for it as with was on be by this"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261150, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " are from at or an the of and to in is that for it as with"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261151, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " was on be by this are from at or an the of and to in is"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261151, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " that for it as with was on be by this are from at or an the"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261152, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " of and to in is that for it as with was on be by this are"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261152, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " from at or an the of and to in is that for it as with was"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261152, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " on be by this are from at or an the of and to in is that"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261153, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " for it as with was on be by this are from at or an the of"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261153, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " and to in is that for it as with was on be by this are from"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261154, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " at or an the of and to in is that for it as with was on"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261154, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " be by this are from at or an the of and to in is that for"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261155, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " it as with was on be by this are from at or an the of and"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261155, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " to in is that for it as with was on be by this are from at"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261155, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " or an the of and to in is that for it as with was on be"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261156, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " by this are from at or an the of and to in is that for it"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261156, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " as with was on be by this are from at or an the of and to"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261157, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " in is that for it as with was on be by this are from at or"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261157, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " an the of and to in is that for it as with was on be by"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261158, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " this are from at or an the of and to in is that for it as"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261158, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " with was on be by this are from at or an the of and to in"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261158, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " is that for it as with was on be by this are from at or an"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261159, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " the of and to in is that for it as with was on be by this"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261159, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " are from at or an the of and to in is that for it as with"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261160, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " was on be by this are from at or an the of and to in is"}, "finish_reason": null}]}
+
+data: {"id": "cmpl-0c40db1032594eec", "object": "chat.completion.chunk", "created": 1796261160, "model": "cpc-emulated", "choices": [{"index": 0, "delta": {"content": " that for it as with was on"}, "finish_reason": "length"}]}
+
+data: [DONE]
+

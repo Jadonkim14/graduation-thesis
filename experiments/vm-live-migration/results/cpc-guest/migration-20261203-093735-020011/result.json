@@ -1,0 +1,51 @@
+{
+  "source_before": {
+    "status": "running",
+    "running": true
+  },
+  "destination_before": {
+    "status": "inmigrate",
+    "running": false
+  },
+  "migration_requested_at": "2026-12-03T09:38:45.940039+08:00",
+  "migration": {
+    "status": "completed",
+    "setup-time": 5,
+    "downtime": 35,
+    "total-time": 3949,
+    "ram": {
+      "total": 2165383168,
+      "postcopy-requests": 0,
+      "dirty-sync-count": 4,
+      "multifd-bytes": 0,
+      "pages-per-second": 32960,
+      "downtime-bytes": 21180372,
+      "page-size": 4096,
+      "remaining": 0,
+      "postcopy-bytes": 0,
+      "mbps": 1113.3247809330628,
+      "transferred": 548869117,
+      "dirty-sync-missed-zero-copy": 0,
+      "precopy-bytes": 527421559,
+      "duplicate": 398917,
+      "dirty-pages-rate": 0,
+      "normal-bytes": 543948800,
+      "normal": 132800
+    }
+  },
+  "migration_observed_complete_at": "2026-12-03T09:38:49.895679+08:00",
+  "source_after": {
+    "status": "postmigrate",
+    "running": false
+  },
+  "destination_after": {
+    "status": "running",
+    "running": true
+  },
+  "http_status": "HTTP/1.1 200 OK",
+  "stream": {
+    "completion_id": "cmpl-3b68734d07c644f1",
+    "json_events": 64,
+    "done": true
+  }
+}

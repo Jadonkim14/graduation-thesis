@@ -6,3 +6,6 @@ previous-work/code-analysis/HwGauge/deploy/prometheus/promtool
 # Local analysis artifacts
 /.local-analysis/
 /docs/code-reading-notes.md
+
+# Python bytecode cache
+__pycache__/

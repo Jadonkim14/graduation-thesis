@@ -1,0 +1,443 @@
+09:38:44.142766 *   Trying 192.168.180.2:8080...
+09:38:44.143609 * Established connection to 192.168.180.2 (192.168.180.2 port 8080) from 192.168.180.1 port 34432 
+09:38:44.143618 * using HTTP/1.x
+09:38:44.143718 => Send header, 175 bytes (0xaf)
+0000: POST /v1/chat/completions HTTP/1.1
+0024: Host: 192.168.180.2:8080
+003e: User-Agent: curl/8.18.0
+0057: Accept: */*
+0064: Content-Type: application/json
+0084: x-cpc-source: east
+0098: Content-Length: 104
+00ad: 
+09:38:44.143745 => Send data, 104 bytes (0x68)
+0000: {"model": "cpc", "stream": true, "max_tokens": 1000, "messages":
+0040:  [{"role": "user", "content": "hello"}]}
+09:38:44.143750 * upload completely sent off: 104 bytes
+09:38:44.212920 <= Recv header, 17 bytes (0x11)
+0000: HTTP/1.1 200 OK
+09:38:44.213009 <= Recv header, 37 bytes (0x25)
+0000: date: Thu, 03 Dec 2026 01:38:43 GMT
+09:38:44.213018 <= Recv header, 17 bytes (0x11)
+0000: server: uvicorn
+09:38:44.213024 <= Recv header, 16 bytes (0x10)
+0000: x-cpc-site: sh
+09:38:44.213030 <= Recv header, 24 bytes (0x18)
+0000: x-cpc-node: sh-main-00
+09:38:44.213036 <= Recv header, 23 bytes (0x17)
+0000: x-cpc-queue-s: 0.0005
+09:38:44.213042 <= Recv header, 20 bytes (0x14)
+0000: x-cpc-source: east
+09:38:44.213047 <= Recv header, 29 bytes (0x1d)
+0000: x-cpc-route-reason: nearest
+09:38:44.213055 <= Recv header, 48 bytes (0x30)
+0000: content-type: text/event-stream; charset=utf-8
+09:38:44.213063 <= Recv header, 28 bytes (0x1c)
+0000: transfer-encoding: chunked
+09:38:44.213071 <= Recv header, 2 bytes (0x2)
+0000: 
+09:38:44.219159 <= Recv data, 228 bytes (0xe4)
+0000: de
+0004: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0044: .chunk", "created": 1796261924, "model": "cpc-emulated", "choice
+0084: s": [{"index": 0, "delta": {"role": "assistant", "content": "the
+00c4: "}, "finish_reason": null}]}..
+09:38:44.630868 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261924, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " of and to in is that fo
+00c5: r it as with was on be by this are"}, "finish_reason": null}]}..
+09:38:45.072303 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261924, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " from at or an the of an
+00c5: d to in is that for it as with was"}, "finish_reason": null}]}..
+09:38:45.478720 <= Recv data, 261 bytes (0x105)
+0000: ff
+0004: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0044: .chunk", "created": 1796261925, "model": "cpc-emulated", "choice
+0084: s": [{"index": 0, "delta": {"content": " on be by this are from 
+00c4: at or an the of and to in is that"}, "finish_reason": null}]}..
+09:38:45.895536 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261925, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " for it as with was on b
+00c5: e by this are from at or an the of"}, "finish_reason": null}]}..
+09:38:46.319110 <= Recv data, 265 bytes (0x109)
+0000: 102
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261926, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " and to in is that for i
+00c5: t as with was on be by this are from"}, "finish_reason": null}]}
+0105: ..
+09:38:46.737574 <= Recv data, 260 bytes (0x104)
+0000: fe
+0004: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0044: .chunk", "created": 1796261926, "model": "cpc-emulated", "choice
+0084: s": [{"index": 0, "delta": {"content": " at or an the of and to 
+00c4: in is that for it as with was on"}, "finish_reason": null}]}..
+09:38:47.155124 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261927, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " be by this are from at 
+00c5: or an the of and to in is that for"}, "finish_reason": null}]}..
+09:38:47.574664 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261927, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " it as with was on be by
+00c5:  this are from at or an the of and"}, "finish_reason": null}]}..
+09:38:47.993207 <= Recv data, 264 bytes (0x108)
+0000: 101
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261927, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " to in is that for it as
+00c5:  with was on be by this are from at"}, "finish_reason": null}]}.
+0105: .
+09:38:48.412131 <= Recv data, 260 bytes (0x104)
+0000: fe
+0004: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0044: .chunk", "created": 1796261928, "model": "cpc-emulated", "choice
+0084: s": [{"index": 0, "delta": {"content": " or an the of and to in 
+00c4: is that for it as with was on be"}, "finish_reason": null}]}..
+09:38:48.831250 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261928, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " by this are from at or 
+00c5: an the of and to in is that for it"}, "finish_reason": null}]}..
+09:38:49.259025 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261929, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " as with was on be by th
+00c5: is are from at or an the of and to"}, "finish_reason": null}]}..
+09:38:49.698253 <= Recv data, 264 bytes (0x108)
+0000: 101
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261929, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " in is that for it as wi
+00c5: th was on be by this are from at or"}, "finish_reason": null}]}.
+0105: .
+09:38:50.604108 <= Recv data, 260 bytes (0x104)
+0000: fe
+0004: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0044: .chunk", "created": 1796261929, "model": "cpc-emulated", "choice
+0084: s": [{"index": 0, "delta": {"content": " an the of and to in is 
+00c4: that for it as with was on be by"}, "finish_reason": null}]}..
+09:38:51.007128 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261930, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " this are from at or an 
+00c5: the of and to in is that for it as"}, "finish_reason": null}]}..
+09:38:51.468983 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261930, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " with was on be by this 
+00c5: are from at or an the of and to in"}, "finish_reason": null}]}..
+09:38:51.880693 <= Recv data, 264 bytes (0x108)
+0000: 101
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261931, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " is that for it as with 
+00c5: was on be by this are from at or an"}, "finish_reason": null}]}.
+0105: .
+09:38:52.298751 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261931, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " the of and to in is tha
+00c5: t for it as with was on be by this"}, "finish_reason": null}]}..
+09:38:52.717606 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261932, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " are from at or an the o
+00c5: f and to in is that for it as with"}, "finish_reason": null}]}..
+09:38:53.137766 <= Recv data, 260 bytes (0x104)
+0000: fe
+0004: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0044: .chunk", "created": 1796261932, "model": "cpc-emulated", "choice
+0084: s": [{"index": 0, "delta": {"content": " was on be by this are f
+00c4: rom at or an the of and to in is"}, "finish_reason": null}]}..
+09:38:53.554013 <= Recv data, 265 bytes (0x109)
+0000: 102
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261932, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " that for it as with was
+00c5:  on be by this are from at or an the"}, "finish_reason": null}]}
+0105: ..
+09:38:53.972566 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261933, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " of and to in is that fo
+00c5: r it as with was on be by this are"}, "finish_reason": null}]}..
+09:38:54.390356 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261933, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " from at or an the of an
+00c5: d to in is that for it as with was"}, "finish_reason": null}]}..
+09:38:54.855700 <= Recv data, 261 bytes (0x105)
+0000: ff
+0004: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0044: .chunk", "created": 1796261934, "model": "cpc-emulated", "choice
+0084: s": [{"index": 0, "delta": {"content": " on be by this are from 
+00c4: at or an the of and to in is that"}, "finish_reason": null}]}..
+09:38:55.254671 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261934, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " for it as with was on b
+00c5: e by this are from at or an the of"}, "finish_reason": null}]}..
+09:38:55.672827 <= Recv data, 265 bytes (0x109)
+0000: 102
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261935, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " and to in is that for i
+00c5: t as with was on be by this are from"}, "finish_reason": null}]}
+0105: ..
+09:38:56.090876 <= Recv data, 260 bytes (0x104)
+0000: fe
+0004: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0044: .chunk", "created": 1796261935, "model": "cpc-emulated", "choice
+0084: s": [{"index": 0, "delta": {"content": " at or an the of and to 
+00c4: in is that for it as with was on"}, "finish_reason": null}]}..
+09:38:56.509826 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261935, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " be by this are from at 
+00c5: or an the of and to in is that for"}, "finish_reason": null}]}..
+09:38:56.926892 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261936, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " it as with was on be by
+00c5:  this are from at or an the of and"}, "finish_reason": null}]}..
+09:38:57.355041 <= Recv data, 264 bytes (0x108)
+0000: 101
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261936, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " to in is that for it as
+00c5:  with was on be by this are from at"}, "finish_reason": null}]}.
+0105: .
+09:38:57.770714 <= Recv data, 260 bytes (0x104)
+0000: fe
+0004: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0044: .chunk", "created": 1796261937, "model": "cpc-emulated", "choice
+0084: s": [{"index": 0, "delta": {"content": " or an the of and to in 
+00c4: is that for it as with was on be"}, "finish_reason": null}]}..
+09:38:58.218926 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261937, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " by this are from at or 
+00c5: an the of and to in is that for it"}, "finish_reason": null}]}..
+09:38:58.610543 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261938, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " as with was on be by th
+00c5: is are from at or an the of and to"}, "finish_reason": null}]}..
+09:38:59.027290 <= Recv data, 264 bytes (0x108)
+0000: 101
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261938, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " in is that for it as wi
+00c5: th was on be by this are from at or"}, "finish_reason": null}]}.
+0105: .
+09:38:59.512843 <= Recv data, 260 bytes (0x104)
+0000: fe
+0004: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0044: .chunk", "created": 1796261938, "model": "cpc-emulated", "choice
+0084: s": [{"index": 0, "delta": {"content": " an the of and to in is 
+00c4: that for it as with was on be by"}, "finish_reason": null}]}..
+09:38:59.994849 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261939, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " this are from at or an 
+00c5: the of and to in is that for it as"}, "finish_reason": null}]}..
+09:39:00.339335 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261939, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " with was on be by this 
+00c5: are from at or an the of and to in"}, "finish_reason": null}]}..
+09:39:00.759224 <= Recv data, 264 bytes (0x108)
+0000: 101
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261940, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " is that for it as with 
+00c5: was on be by this are from at or an"}, "finish_reason": null}]}.
+0105: .
+09:39:01.179841 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261940, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " the of and to in is tha
+00c5: t for it as with was on be by this"}, "finish_reason": null}]}..
+09:39:01.600748 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261941, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " are from at or an the o
+00c5: f and to in is that for it as with"}, "finish_reason": null}]}..
+09:39:02.019884 <= Recv data, 260 bytes (0x104)
+0000: fe
+0004: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0044: .chunk", "created": 1796261941, "model": "cpc-emulated", "choice
+0084: s": [{"index": 0, "delta": {"content": " was on be by this are f
+00c4: rom at or an the of and to in is"}, "finish_reason": null}]}..
+09:39:02.438133 <= Recv data, 265 bytes (0x109)
+0000: 102
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261941, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " that for it as with was
+00c5:  on be by this are from at or an the"}, "finish_reason": null}]}
+0105: ..
+09:39:02.861051 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261942, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " of and to in is that fo
+00c5: r it as with was on be by this are"}, "finish_reason": null}]}..
+09:39:03.281722 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261942, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " from at or an the of an
+00c5: d to in is that for it as with was"}, "finish_reason": null}]}..
+09:39:03.697572 <= Recv data, 261 bytes (0x105)
+0000: ff
+0004: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0044: .chunk", "created": 1796261943, "model": "cpc-emulated", "choice
+0084: s": [{"index": 0, "delta": {"content": " on be by this are from 
+00c4: at or an the of and to in is that"}, "finish_reason": null}]}..
+09:39:04.155888 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261943, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " for it as with was on b
+00c5: e by this are from at or an the of"}, "finish_reason": null}]}..
+09:39:04.552694 <= Recv data, 265 bytes (0x109)
+0000: 102
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261943, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " and to in is that for i
+00c5: t as with was on be by this are from"}, "finish_reason": null}]}
+0105: ..
+09:39:04.972086 <= Recv data, 260 bytes (0x104)
+0000: fe
+0004: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0044: .chunk", "created": 1796261944, "model": "cpc-emulated", "choice
+0084: s": [{"index": 0, "delta": {"content": " at or an the of and to 
+00c4: in is that for it as with was on"}, "finish_reason": null}]}..
+09:39:05.392449 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261944, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " be by this are from at 
+00c5: or an the of and to in is that for"}, "finish_reason": null}]}..
+09:39:05.814230 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261945, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " it as with was on be by
+00c5:  this are from at or an the of and"}, "finish_reason": null}]}..
+09:39:06.232808 <= Recv data, 264 bytes (0x108)
+0000: 101
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261945, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " to in is that for it as
+00c5:  with was on be by this are from at"}, "finish_reason": null}]}.
+0105: .
+09:39:06.650457 <= Recv data, 260 bytes (0x104)
+0000: fe
+0004: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0044: .chunk", "created": 1796261946, "model": "cpc-emulated", "choice
+0084: s": [{"index": 0, "delta": {"content": " or an the of and to in 
+00c4: is that for it as with was on be"}, "finish_reason": null}]}..
+09:39:07.068650 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261946, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " by this are from at or 
+00c5: an the of and to in is that for it"}, "finish_reason": null}]}..
+09:39:07.534350 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261946, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " as with was on be by th
+00c5: is are from at or an the of and to"}, "finish_reason": null}]}..
+09:39:07.935631 <= Recv data, 264 bytes (0x108)
+0000: 101
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261947, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " in is that for it as wi
+00c5: th was on be by this are from at or"}, "finish_reason": null}]}.
+0105: .
+09:39:08.355969 <= Recv data, 260 bytes (0x104)
+0000: fe
+0004: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0044: .chunk", "created": 1796261947, "model": "cpc-emulated", "choice
+0084: s": [{"index": 0, "delta": {"content": " an the of and to in is 
+00c4: that for it as with was on be by"}, "finish_reason": null}]}..
+09:39:08.876540 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261948, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " this are from at or an 
+00c5: the of and to in is that for it as"}, "finish_reason": null}]}..
+09:39:09.265688 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261948, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " with was on be by this 
+00c5: are from at or an the of and to in"}, "finish_reason": null}]}..
+09:39:09.682986 <= Recv data, 264 bytes (0x108)
+0000: 101
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261949, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " is that for it as with 
+00c5: was on be by this are from at or an"}, "finish_reason": null}]}.
+0105: .
+09:39:10.132640 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261949, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " the of and to in is tha
+00c5: t for it as with was on be by this"}, "finish_reason": null}]}..
+09:39:10.532981 <= Recv data, 263 bytes (0x107)
+0000: 100
+0005: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0045: .chunk", "created": 1796261949, "model": "cpc-emulated", "choice
+0085: s": [{"index": 0, "delta": {"content": " are from at or an the o
+00c5: f and to in is that for it as with"}, "finish_reason": null}]}..
+09:39:10.950312 <= Recv data, 260 bytes (0x104)
+0000: fe
+0004: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0044: .chunk", "created": 1796261950, "model": "cpc-emulated", "choice
+0084: s": [{"index": 0, "delta": {"content": " was on be by this are f
+00c4: rom at or an the of and to in is"}, "finish_reason": null}]}..
+09:39:11.145115 <= Recv data, 235 bytes (0xeb)
+0000: e5
+0004: data: {"id": "cmpl-3b68734d07c644f1", "object": "chat.completion
+0044: .chunk", "created": 1796261950, "model": "cpc-emulated", "choice
+0084: s": [{"index": 0, "delta": {"content": " that for it as with was
+00c4:  on"}, "finish_reason": "length"}]}..
+09:39:11.147630 <= Recv data, 19 bytes (0x13)
+0000: e
+0003: data: [DONE]..
+09:39:11.161888 <= Recv data, 5 bytes (0x5)
+0000: 0
+0003: 
+09:39:11.161940 * Connection #0 to host 192.168.180.2:8080 left intact

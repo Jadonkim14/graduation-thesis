@@ -1,0 +1,37 @@
+{
+  "migration": {
+    "status": "completed",
+    "setup-time": 1,
+    "downtime": 10,
+    "total-time": 610,
+    "ram": {
+      "total": 285810688,
+      "postcopy-requests": 0,
+      "dirty-sync-count": 3,
+      "multifd-bytes": 0,
+      "pages-per-second": 161550,
+      "downtime-bytes": 3865474,
+      "page-size": 4096,
+      "remaining": 0,
+      "postcopy-bytes": 0,
+      "mbps": 1117.3622988505747,
+      "transferred": 85059205,
+      "dirty-sync-missed-zero-copy": 0,
+      "precopy-bytes": 81075331,
+      "duplicate": 49263,
+      "dirty-pages-rate": 0,
+      "normal-bytes": 84332544,
+      "normal": 20589
+    }
+  },
+  "source": {
+    "status": "postmigrate",
+    "running": false
+  },
+  "destination": {
+    "status": "running",
+    "running": true
+  },
+  "last_counter_a": 3,
+  "first_counter_b": 4
+}
