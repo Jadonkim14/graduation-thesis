@@ -9,3 +9,6 @@ previous-work/code-analysis/HwGauge/deploy/prometheus/promtool
 
 # Python bytecode cache
 __pycache__/
+
+# Local meeting notes
+/11.16-면담 기록.md
