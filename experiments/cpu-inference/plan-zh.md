@@ -86,7 +86,7 @@ CPC 要求含真实服务器的站点必须配置功率测量（`measurement`）
 | Docker | Docker + Docker Compose |
 | CPC 镜像 | `ghcr.io/x1ngchui/cpc-platform:0.4.2` |
 | llama.cpp 镜像 | `ghcr.io/ggml-org/llama.cpp:server` |
-| 模型 | 文档示例 `Qwen/Qwen2.5-0.5B-Instruct-GGUF` 中的 `qwen2.5-0.5b-instruct-q4_k_m.gguf`，存放在 `/data/models` |
+| 模型 | 文档示例 `Qwen/Qwen2.5-0.5B-Instruct-GGUF` 中的 `qwen2.5-0.5b-instruct-q4_k_m.gguf`，存放在主目录 `$HOME/models`（`/data/models` 属于 root，普通用户无权创建） |
 | 服务器类型 `cpu-llm` | 与示例场景一样使用示意（illustrative）值。基于实测的生成（`cpc measure`）不在本次范围内 |
 | 数据集 | 电网信号 `cn-grid-2026`、负载 `azure-llm`（按快速上手步骤准备） |
 
@@ -111,10 +111,10 @@ cpc sensors --types rapl                          # 记录结果
 
 ```bash
 M=https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main
-mkdir -p /data/models && curl -L -o /data/models/qwen2.5-0.5b-instruct-q4_k_m.gguf \
+mkdir -p $HOME/models && curl -L -o $HOME/models/qwen2.5-0.5b-instruct-q4_k_m.gguf \
   $M/qwen2.5-0.5b-instruct-q4_k_m.gguf
 
-docker run -d --name cpc-llm-test -p 127.0.0.1:8000:8080 -v /data/models:/models:ro \
+docker run -d --name cpc-llm-test -p 127.0.0.1:8000:8080 -v $HOME/models:/models:ro \
   ghcr.io/ggml-org/llama.cpp:server \
   -m /models/qwen2.5-0.5b-instruct-q4_k_m.gguf --alias cpc --host 0.0.0.0 --port 8080 \
   -c 65536 --parallel 4 -t <步骤 0 的核数>
@@ -179,7 +179,7 @@ docker compose ps
 | `CONTROL_URL` | `http://<主节点>:9000` |
 | `CPC_ADMIN_TOKEN` | 与主节点相同 |
 | `CPC_IMAGE` | `ghcr.io/x1ngchui/cpc-platform:0.4.2` |
-| `MODEL_DIR`、`MODEL_FILE` | `/data/models`、`qwen2.5-0.5b-instruct-q4_k_m.gguf` |
+| `MODEL_DIR`、`MODEL_FILE` | `$HOME/models` 的绝对路径（如 `/home/<用户>/models`）、`qwen2.5-0.5b-instruct-q4_k_m.gguf` |
 | `THREADS` | 步骤 0 的核数 |
 
 ```bash
