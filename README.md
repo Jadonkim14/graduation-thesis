@@ -13,4 +13,4 @@ This repository documents my undergraduate thesis research on energy-aware sched
 - [Prior research and code analysis](previous-work/README.md)
 - [QEMU live migration experiment notes (Chinese)](experiments/vm-live-migration/qemu-live-migration-lab-zh.md)
 - [QEMU live migration experiment notes (Korean)](experiments/vm-live-migration/qemu-live-migration-lab.md)
-- [Experiment 1 plan: master/worker communication and CPU inference (Korean)](experiments/cpu-inference/plan.md)
+- [Experiment 1 plan: master/worker communication and CPU inference (Korean)](experiments/cpu-inference/plan.md) · [Chinese](experiments/cpu-inference/plan-zh.md)
