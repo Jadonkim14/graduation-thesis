@@ -86,7 +86,7 @@ CPC는 실제 서버 사이트에 전력 측정 설정(`measurement`)을 필수�
 | Docker | Docker + Docker Compose |
 | CPC 이미지 | `ghcr.io/x1ngchui/cpc-platform:0.4.2` |
 | llama.cpp 이미지 | `ghcr.io/ggml-org/llama.cpp:server` |
-| 모델 | 문서 예시 `Qwen/Qwen2.5-0.5B-Instruct-GGUF`의 `qwen2.5-0.5b-instruct-q4_k_m.gguf`, `/data/models`에 저장 |
+| 모델 | 문서 예시 `Qwen/Qwen2.5-0.5B-Instruct-GGUF`의 `qwen2.5-0.5b-instruct-q4_k_m.gguf`, 홈 디렉터리 `$HOME/models`에 저장(`/data/models`는 루트 소유라 일반 사용자 권한으로 만들 수 없음) |
 | 서버 유형 `cpu-llm` | 예시 시나리오처럼 임시(illustrative) 값을 쓴다. 실측 기반 생성(`cpc measure`)은 이번 범위 밖이다 |
 | 데이터셋 | 전력망 신호 `cn-grid-2026`, 부하 `azure-llm` (빠른 시작 절차로 준비) |
 
@@ -111,10 +111,10 @@ cpc sensors --types rapl                          # 결과 기록
 
 ```bash
 M=https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main
-mkdir -p /data/models && curl -L -o /data/models/qwen2.5-0.5b-instruct-q4_k_m.gguf \
+mkdir -p $HOME/models && curl -L -o $HOME/models/qwen2.5-0.5b-instruct-q4_k_m.gguf \
   $M/qwen2.5-0.5b-instruct-q4_k_m.gguf
 
-docker run -d --name cpc-llm-test -p 127.0.0.1:8000:8080 -v /data/models:/models:ro \
+docker run -d --name cpc-llm-test -p 127.0.0.1:8000:8080 -v $HOME/models:/models:ro \
   ghcr.io/ggml-org/llama.cpp:server \
   -m /models/qwen2.5-0.5b-instruct-q4_k_m.gguf --alias cpc --host 0.0.0.0 --port 8080 \
   -c 65536 --parallel 4 -t <단계 0의 코어 수>
@@ -179,7 +179,7 @@ docker compose ps
 | `CONTROL_URL` | `http://<마스터>:9000` |
 | `CPC_ADMIN_TOKEN` | 마스터와 같은 값 |
 | `CPC_IMAGE` | `ghcr.io/x1ngchui/cpc-platform:0.4.2` |
-| `MODEL_DIR`, `MODEL_FILE` | `/data/models`, `qwen2.5-0.5b-instruct-q4_k_m.gguf` |
+| `MODEL_DIR`, `MODEL_FILE` | `$HOME/models`의 절대 경로(예: `/home/<사용자>/models`), `qwen2.5-0.5b-instruct-q4_k_m.gguf` |
 | `THREADS` | 단계 0의 코어 수 |
 
 ```bash
