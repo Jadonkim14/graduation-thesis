@@ -1,6 +1,8 @@
-# QEMU 虚拟机迁移实验
+# QEMU VM 이전 실습
 
-将 WSL2 中运行的 Linux 虚拟机从 QEMU 实例 A 迁移到实例 B，并验证计数器和 CPC 模拟推理的流式响应能否在迁移后继续。
+[中文](README-zh.md)
 
-- [实验步骤与结果 · 韩文](https://github.com/Jadonkim14/graduation-thesis/blob/main/experiments/vm-live-migration/qemu-live-migration-lab.md)
-- [实验步骤与结果 · 中文](https://github.com/Jadonkim14/graduation-thesis/blob/main/experiments/vm-live-migration/qemu-live-migration-lab-zh.md)
+WSL2에서 실행 중인 Linux VM을 QEMU 인스턴스 A에서 B로 옮기고, 카운터와 CPC 모의 추론의 스트리밍 응답이 이전 뒤에도 이어지는지 확인한 실습이다.
+
+- [실습 과정과 결과 · 한국어](qemu-live-migration-lab.md)
+- [실습 과정과 결과 · 中文](qemu-live-migration-lab-zh.md)
