@@ -1,4 +1,4 @@
-# 실험 1 실행 기록: 단계 0·1
+# 실험 1 실행 기록: 단계 0~4
 
 [계획서](plan.md)의 단계를 순서대로 직접 실행한 기록이다. 각 작업은 **무엇을 했나 → 결과 → 의미 → 막힌 곳과 해결** 순서로 적었다.
 
@@ -8,7 +8,10 @@
 |---|---|---|
 | 단계 0 | 환경 점검 | 완료 (2026-12-10) |
 | 단계 1 | llama.cpp CPU 단독 추론 | 완료 (2026-12-10) |
-| 단계 2 이후 | 마스터 기동, 워커 연결, 게이트웨이 요청 | 아직 하지 않음 |
+| 단계 2 | 마스터 기동 | 완료 (2026-12-11) |
+| 단계 3 | 워커 기동과 마스터 연결 | 완료 (2026-12-11) |
+| 단계 4 | 게이트웨이로 첫 요청 | 완료 (2026-12-11) |
+| 단계 5 이후 | 기록 수집, 배치 점검 | 아직 하지 않음 |
 
 ## 실행 환경 (2026-12-10)
 
@@ -242,6 +245,193 @@ curl -s http://127.0.0.1:8000/v1/chat/completions -H "Content-Type: application/
 | llama.cpp 설정 | `-t 16`, `--parallel 4`, `-c 65536` (슬롯당 16384) |
 | ghcr.io 이미지 | 받을 때 거부되면 `docker logout ghcr.io` 후 다시 받기 |
 
-## 단계 2 이후
+## 단계 2. 마스터 기동
+
+작업 위치: `~/cpc-platform/deploy/cloud/control-stack/`
+
+### 2-1. 데이터셋 만들기
+
+**한 일**
+
+```bash
+cd ~/cpc-platform
+python examples/datasets/azure_llm.py --variant 2024-conv --zero-output fail
+python examples/datasets/cn_grid/convert.py --start 2026-01-01 --end 2027-01-01
+```
+
+계획서에는 `2023-conv`로 적혀 있었지만, 실제로는 `2024-conv`를 썼다.
+
+**결과**
+
+| 데이터셋 | 내용 |
+|---|---|
+| `azure-llm-2024-conv` | 요청 기록 27,303,999건 (원본 약 1.1GB 다운로드) |
+| `cn-grid-2026` | 2026년 전력망 데이터, 4개 성 9600행 |
+
+둘 다 `~/.cache/cpc/datasets`에 저장됐다.
+
+**의미**
+
+- 워크로드(사용자 요청이 언제 얼마나 오는가)와 전력망 신호(시간대별 전기 상태)가 준비됐다. 마스터는 이 두 데이터를 읽어 시나리오를 돌린다.
+- 컨테이너가 이 데이터를 찾을 수 있도록 `.env`에 `CPC_DATA_DIR=$HOME/.cache/cpc/datasets`를 **절대 경로**로 넣었다.
+
+### 2-2. 설정 파일 고치기
+
+**한 일**
+
+| 파일 | 고친 내용 |
+|---|---|
+| `.env` | `CPC_ADMIN_TOKEN`, `GRAFANA_PASSWORD`, `CPC_IMAGE=ghcr.io/x1ngchui/cpc-platform:0.4.2`, `CPC_DATA_DIR` |
+| `scenario.yaml` | 실제 서버 사이트를 CPU 사이트 `cpu1` 하나로 바꿈 |
+| `endpoints.yaml` | 사이트 이름을 시나리오와 같은 `cpu1`로, 주소는 WSL IP `172.23.204.175`로 작성 |
+| `prometheus.yml` | `cpc-site` 수집 대상을 `172.23.204.175:9100` 하나로 바꾸고, node 관련 항목은 지움 |
+
+`endpoints.yaml`에 적은 주소:
+
+| 서비스 | 주소 |
+|---|---|
+| grid | `172.23.204.175:9000` |
+| gateway | `172.23.204.175:8080` |
+| controller | `172.23.204.175:9300` |
+| 사이트 `cpu1` (워커) | `172.23.204.175:9100` |
+
+**의미**
+
+- 마스터와 워커가 같은 노트북에 있지만, 컨테이너끼리는 `localhost`가 아니라 WSL IP로 서로를 찾는다.
+- 토큰과 비밀번호 값은 이 문서에 적지 않는다.
+
+### 2-3. 기동
+
+**한 일**
+
+```bash
+docker compose up -d
+docker compose ps
+```
+
+**결과**
+
+- 마스터 컨테이너 5개(gateway, grid, controller, prometheus, grafana)가 모두 `Up`.
+- `/health`로 요청하면 `Not Found`가 나왔다. 이 경로가 없을 뿐 서버가 응답한 것이므로 정상이다(계획서의 확인 경로는 `/healthz`, `/readyz`).
+- 워커가 아직 없을 때 controller 로그에 `upstream site:cpu1` `ConnectError`, `no_site_available` 경고가 나왔다. 워커를 아직 띄우지 않았으니 예상한 상태다.
+
+**의미**
+
+- 마스터 쪽(요청 받는 곳, 전력망 신호, 판단하는 곳, 지표 수집과 화면)이 모두 준비됐다. 이제 일할 워커만 붙이면 된다.
+
+### 막힌 곳과 해결
+
+| 문제 | 원인 | 해결 |
+|---|---|---|
+| 이미지 받기가 오래 걸림 | `cpc-platform:0.4.2` 이미지가 큼 | 약 16분 기다림. 예전에 났던 `denied`는 단계 1과 같이 `docker logout ghcr.io`로 해결 |
+| 포트 충돌 | Windows가 9090, 3000 포트를 이미 쓰고 있음 | `docker-compose.yml` 53행을 `127.0.0.1:9091:9090`, 64행을 `127.0.0.1:3001:3000`으로 바꿔 외부 포트만 변경(로컬 파일만 수정) |
+| gateway가 계속 재시작 | 처음에 `endpoints.yaml` 사이트 이름을 `sh`로 잘못 적음(안내 실수). 로그: `sites [sh] differ from the scenario [cpu1]` | 시나리오와 같은 `cpu1`로 고침 |
+
+**배운 점**
+
+- `sed -i`는 파일을 고치는 게 아니라 **새 파일을 만들어 바꿔치기**한다. 그러면 컨테이너에 연결(bind mount)된 파일은 예전 파일을 계속 보게 된다. 그래서 `docker compose restart`로는 바뀐 내용이 반영되지 않고, `docker compose down` 후 `docker compose up -d`를 해야 한다.
+- 사이트 이름은 `scenario.yaml`, `endpoints.yaml`, 워커 `.env`의 `SITE_ID`에서 모두 같아야 한다.
+- 이후 Prometheus는 `127.0.0.1:9091`, Grafana는 `127.0.0.1:3001`로 연다.
+
+## 단계 3. 워커 기동과 마스터 연결
+
+작업 위치: `~/cpc-platform/deploy/cloud/site-stack/`
+
+### 3-1. WSL2용 compose 파일 만들기
+
+**한 일**
+
+- 원래 파일 `docker-compose.cpu.yml`은 `/dev/ipmi0`(IPMI 전력 센서)와 `/sys/devices/virtual/powercap`(RAPL)을 컨테이너에 연결한다. WSL2에는 둘 다 없어서 그대로는 띄울 수 없다.
+- 시나리오가 가짜 전력계(`fake-meter`, 항상 `echo 120`, 즉 120W 고정)를 쓰므로 이 두 줄은 필요 없다. 두 줄만 뺀 사본 `docker-compose.wsl.yml`을 만들었다. 원본은 그대로 두고, 사본은 노트북에만 있다.
+
+**의미**
+
+- 단계 0-3에서 확인한 "WSL2에는 RAPL이 없다"가 여기서 실제로 걸렸다. 가짜 전력계 방침 덕분에 장치 연결만 빼면 된다. 전력값은 고정값이라 결과로 쓰지 않는다.
+
+### 3-2. `.env` 작성과 기동
+
+**한 일**
+
+| 변수 | 값 |
+|---|---|
+| `SITE_ID` | `cpu1` |
+| `CONTROL_URL` | `http://172.23.204.175:9000` |
+| `CPC_IMAGE` | `ghcr.io/x1ngchui/cpc-platform:0.4.2` |
+| `MODEL_DIR` | `~/models` |
+| `MODEL_FILE` | `qwen2.5-0.5b-instruct-q4_k_m.gguf` (491MB, 단계 1과 같은 파일) |
+| `THREADS` | `8` |
+| `CPC_ADMIN_TOKEN` | 마스터 `.env`와 같은 값 (값은 적지 않음) |
+
+```bash
+docker compose -f docker-compose.wsl.yml up -d
+docker compose -f docker-compose.wsl.yml logs -f site-agent
+```
+
+**결과**
+
+- `site-agent` 컨테이너 `Up`.
+- 로그: `site cpu1 power sensors: [fake-meter]` (가짜 전력계가 잡힘)
+- 01:11:55에 controller 로그: `upstream site:cpu1 recovered` (마스터가 워커를 찾음)
+- 추론 컨테이너 `cpc-llm-0`가 `healthy`.
+
+**의미**
+
+- 단계 2에서 보였던 `ConnectError`가 `recovered`로 바뀌었다. 마스터와 워커가 처음으로 연결됐다는 뜻이다.
+- 워커는 사이트 에이전트(마스터와 통신하는 쪽)와 llama.cpp 컨테이너(실제로 추론하는 쪽) 두 부분으로 되어 있다.
+
+### 막힌 곳과 해결
+
+| 문제 | 해결 |
+|---|---|
+| 원본 compose가 IPMI·RAPL 장치를 요구 | 두 줄을 뺀 `docker-compose.wsl.yml` 사본 사용 |
+| 컴퓨터를 껐다 켠 뒤 `docker` 명령이 `npipe` … `dockerDesktopLinuxEngine` 오류 | Docker Desktop을 먼저 실행 |
+
+**배운 점**
+
+- 컴퓨터를 다시 켜면 **Docker Desktop부터 켠다**.
+- WSL IP가 그대로(`172.23.204.175`)라면 설정 파일은 고칠 필요가 없다. IP가 바뀌면 `endpoints.yaml`, `prometheus.yml`, 워커 `.env`의 주소를 바꾸고 `down` 후 `up -d`를 한다.
+
+## 단계 4. 게이트웨이로 첫 요청
+
+**한 일**
+
+```bash
+curl -s http://127.0.0.1:8080/v1/chat/completions -H "Content-Type: application/json" \
+  -d '{"model": "cpc", "max_tokens": 40,
+       "messages": [{"role": "user", "content": "Introduce yourself in one sentence."}]}'
+```
+
+- 0.5B 모델은 한국어 답이 부정확해서 영어로 물었다.
+
+**결과**
+
+| 항목 | 값 |
+|---|---|
+| 응답 | 정상 응답 |
+| `finish_reason` | `length` (최대 길이 40에 닿아서 끊김) |
+| 생성 속도 | 초당 약 88토큰 |
+| 프롬프트 처리 | 초당 약 383토큰 |
+
+요청 경로: 게이트웨이(`8080`) → 사이트 에이전트(`cpu1`) → 추론 컨테이너 `cpc-llm-0`.
+
+**의미**
+
+- 사용자는 마스터의 게이트웨이에만 요청하고, 실제 추론은 워커가 했다. 실험 1의 핵심인 "마스터/워커 통신 + CPU 추론"이 한 번 끝까지 통했다.
+- `finish_reason`이 `length`인 것은 오류가 아니라 `max_tokens`를 작게 줘서다.
+- 생성 속도가 단계 1(약 44토큰/초)보다 빠르게 나왔다. 질문, 출력 길이, 스레드 수(16 → 8)가 달라 직접 비교할 수는 없다. 요청 1건이라 차이의 원인은 아직 모른다.
+- 계획서의 응답 헤더(`x-cpc-site` 등) 확인과 스트리밍 요청은 이번에 하지 않았다.
+
+## 단계 2~4에서 정해진 것
+
+| 항목 | 결정 |
+|---|---|
+| 사이트 이름 | `cpu1` (시나리오, endpoints, 워커 `SITE_ID` 모두 같게) |
+| 주소 | WSL IP `172.23.204.175` |
+| 포트 | Prometheus 외부 9091, Grafana 외부 3001 (Windows 점유 때문) |
+| 워커 compose | `docker-compose.wsl.yml` (IPMI·RAPL 장치 연결 뺀 로컬 사본) |
+| 설정 반영 | 마운트된 파일을 고친 뒤에는 `restart` 말고 `down` → `up -d` |
+| 데이터셋 | `azure-llm-2024-conv`, `cn-grid-2026` (`~/.cache/cpc/datasets`) |
+
+## 단계 5 이후
 
 아직 하지 않음.
