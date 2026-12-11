@@ -55,10 +55,10 @@
 
 ## 5. 运行环境与功率测量方式
 
-CPC 要求含真实服务器的站点必须配置功率测量（`measurement`）（`src/cpc/config.py` 第 504~511 行）。CPU 从节点需要 ipmi（BMC）或 rapl（CPU·内存）传感器，但根据使用手册第 7 章，WSL2 中只有 nvml 可用。因此运行环境确定如下：
+CPC 要求含真实服务器的站点必须配置功率测量（`measurement`）（`src/cpc/config.py` 第 504\~511 行）。CPU 从节点需要 ipmi（BMC）或 rapl（CPU·内存）传感器，但根据使用手册第 7 章，WSL2 中只有 nvml 可用。因此运行环境确定如下：
 
 - 可以使用裸金属 Linux 服务器（支持 RAPL 或 IPMI）时：从节点直接使用文档中的 CPU 站点栈（`docker-compose.cpu.yml`）与 RAPL/IPMI 传感器。
-- 无法使用时：在笔记本的 WSL2 中同时运行主节点与从节点，从节点按照 CPC 离线冒烟测试的做法，接入基于 command 传感器的模拟功率计（固定值）（参考 `scripts/smoke_test.py` 第 52~53 行、第 149~152 行）。此时去掉 compose 中的 `/dev/ipmi0`·powercap 挂载，或不用 compose 而直接运行 `cpc site`。
+- 无法使用时：在笔记本的 WSL2 中同时运行主节点与从节点，从节点按照 CPC 离线冒烟测试的做法，接入基于 command 传感器的模拟功率计（固定值）（参考 `scripts/smoke_test.py` 第 52\~53 行、第 149\~152 行）。此时去掉 compose 中的 `/dev/ipmi0`·powercap 挂载，或不用 compose 而直接运行 `cpc site`。
 
 使用模拟功率计时的原则：
 
