@@ -698,7 +698,31 @@ IndexError: list index out of range
 
 ### 6-4. 정리
 
-- 마스터 5개와 워커 2개 컨테이너는 아직 내리지 않았다. 내리는 정리는 실험 1을 마무리할 때 한다.
+#### 한 일
+
+```bash
+cd ~/cpc-platform/deploy/cloud/site-stack
+docker compose -f docker-compose.wsl.yml down
+cd ~/cpc-platform/deploy/cloud/control-stack
+docker compose down
+docker ps
+```
+
+#### 결과
+
+- 2026-12-11에 워커 컨테이너 2개(cpc-llm-0, site-agent)와 마스터 컨테이너 5개(grafana, grid, gateway, controller, prometheus), 각 네트워크를 내렸다. `docker ps`에 남은 컨테이너는 없다.
+- 실행 결과(`~/cpc-platform/results`)와 기록(`~/notes/exp1`), 설정 파일(`.env`, `scenario.yaml`, `endpoints.yaml`, `docker-compose.wsl.yml` 등)은 디스크에 그대로 남아 있다.
+
+#### 다시 올릴 때
+
+Docker Desktop을 먼저 켠다. 그다음 마스터, 워커 순서로 올린다.
+
+```bash
+cd ~/cpc-platform/deploy/cloud/control-stack
+docker compose up -d
+cd ~/cpc-platform/deploy/cloud/site-stack
+docker compose -f docker-compose.wsl.yml up -d
+```
 
 ## 실험 1 목적 달성 여부
 
