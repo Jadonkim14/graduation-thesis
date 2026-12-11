@@ -155,7 +155,7 @@ docker rm -f cpc-llm-test
    ```bash
    cd ~/cpc-platform
    python examples/datasets/cn_grid/convert.py --start 2026-01-01 --end 2027-01-01
-   python examples/datasets/azure_llm.py --variant 2023-conv --zero-output fail
+   python examples/datasets/azure_llm.py --variant 2024-conv --zero-output fail
    cpc check -s deploy/cloud/control-stack/scenario.yaml    # "Scenario check passed"
    ```
 5. 启动：`docker compose up -d`
@@ -210,6 +210,8 @@ curl -i http://<主节点>:8080/v1/chat/completions -H "Content-Type: applicatio
 
 ### 步骤 5. 收集记录与清理
 
+运行记录（[notes-zh.md](notes-zh.md)）中把本步骤合并到步骤 6。
+
 从节点：
 
 ```bash
@@ -220,9 +222,13 @@ curl -s http://<从节点>:9100/state > site-state.json
 
 主节点：复制 `control-stack/logs/gateway.jsonl`、`controller.jsonl`，并执行 `curl -s http://<主节点>:8080/state > gateway-state.json`。
 
+实际上没有这些日志文件，因此改用 `docker logs` 和 `/state` 获取（notes-zh.md 6-2）。
+
 清理：从节点 `docker compose -f docker-compose.cpu.yml down`，主节点 `docker compose down`。
 
 ### 步骤 6. 部署检查
+
+运行记录（notes-zh.md）中与步骤 5 一起合并为步骤 6。
 
 在主节点的 `control-stack/` 中：
 
@@ -253,6 +259,8 @@ python3 ../../../scripts/smoke_test.py --external -e endpoints.yaml -s scenario.
 | `results/<日期>/` | curl 响应（含响应头）、`site-agent.log`、`llm-0.log`、`gateway.jsonl`、`/state` JSON、`cpc sensors` 输出 |
 
 管理令牌、服务器地址、个人信息不提交。
+
+运行后的整理：没有创建 `config/` 和 `results/` 文件夹。记录只保留在笔记本上，主要数值已抄录到 notes.md。
 
 ## 10. 风险与对策
 

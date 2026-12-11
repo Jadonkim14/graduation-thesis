@@ -155,7 +155,7 @@ docker rm -f cpc-llm-test
    ```bash
    cd ~/cpc-platform
    python examples/datasets/cn_grid/convert.py --start 2026-01-01 --end 2027-01-01
-   python examples/datasets/azure_llm.py --variant 2023-conv --zero-output fail
+   python examples/datasets/azure_llm.py --variant 2024-conv --zero-output fail
    cpc check -s deploy/cloud/control-stack/scenario.yaml    # "Scenario check passed"
    ```
 5. 기동: `docker compose up -d`
@@ -210,6 +210,8 @@ curl -i http://<마스터>:8080/v1/chat/completions -H "Content-Type: applicatio
 
 ### 단계 5. 기록 수집과 정리
 
+실행 기록([notes.md](notes.md))에서는 이 단계를 단계 6으로 묶었다.
+
 워커:
 
 ```bash
@@ -220,9 +222,13 @@ curl -s http://<워커>:9100/state > site-state.json
 
 마스터: `control-stack/logs/gateway.jsonl`, `controller.jsonl`을 복사하고 `curl -s http://<마스터>:8080/state > gateway-state.json`.
 
+실제로는 이 로그 파일이 없어서 `docker logs`와 `/state`로 받았다(notes.md 6-2).
+
 정리: 워커 `docker compose -f docker-compose.cpu.yml down`, 마스터 `docker compose down`.
 
 ### 단계 6. 배치 점검
+
+실행 기록(notes.md)에서는 단계 5와 함께 단계 6으로 묶었다.
 
 마스터의 `control-stack/`에서:
 
@@ -253,6 +259,8 @@ python3 ../../../scripts/smoke_test.py --external -e endpoints.yaml -s scenario.
 | `results/<날짜>/` | curl 응답(헤더 포함), `site-agent.log`, `llm-0.log`, `gateway.jsonl`, `/state` JSON, `cpc sensors` 출력 |
 
 관리 토큰, 서버 주소, 개인 정보는 커밋하지 않는다.
+
+실행 후 정리: `config/`와 `results/` 폴더는 만들지 않았다. 기록은 노트북에만 두고 주요 값은 notes.md에 옮겼다.
 
 ## 10. 위험과 대응
 
