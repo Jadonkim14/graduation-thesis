@@ -1,27 +1,29 @@
-# Prior Research and Code Analysis
+# 선행 연구와 코드 분석
 
-## Materials
+[中文](README-zh.md)
 
-| Path | Contents |
+## 자료
+
+| 경로 | 내용 |
 | --- | --- |
-| [Research overview](01_overview.md) | Research problem and overall approach of the prior thesis |
-| [Research questions](02_questions.md) | Open questions about the prior thesis, its validation, and follow-up research |
-| [Chapter notes](thesis-analysis/) | Notes and key terms for Chapters 1–6 |
-| [Code analysis](code-analysis/) | Notes on the codebase, deployment, and verification |
-| [HwGauge materials](code-analysis/HwGauge/) | Code, deployment configurations, and results received on October 19, 2026 |
+| [연구 개요](01_overview.md) | 선행 논문의 연구 문제와 전체 접근 방식 |
+| [연구 질문](02_questions.md) | 선행 논문, 그 검증, 후속 연구에 관한 열린 질문 |
+| [장별 정리](thesis-analysis/) | 1\~6장 정리와 핵심 용어 |
+| [코드 분석](code-analysis/) | 코드 구조, 배포, 검증 기록 |
+| [HwGauge 자료](code-analysis/HwGauge/) | 2026년 10월 19일에 받은 코드, 배포 설정, 결과 |
 
-The reference thesis PDF is in this directory.
+선행 논문 PDF는 이 폴더에 있다.
 
-## Suggested Reading Order
+## 읽는 순서
 
-1. Read the [research overview](01_overview.md) for the overall approach.
-2. Read the [chapter notes](thesis-analysis/) and consult the [research questions](02_questions.md) for open issues.
-3. Review the [codebase structure](code-analysis/01_structure.md) to see what was included and what was tested.
-4. Read the [code walkthrough](code-analysis/code-reading-notes.md) for hardware metrics collection and inference energy measurement.
+1. [연구 개요](01_overview.md)로 전체 접근 방식을 본다.
+2. [장별 정리](thesis-analysis/)를 읽고, 열린 문제는 [연구 질문](02_questions.md)을 참고한다.
+3. [코드 구조](code-analysis/01_structure.md)에서 무엇이 포함되고 무엇을 시험했는지 본다.
+4. 하드웨어 지표 수집과 추론 에너지 측정은 [코드 읽기 노트](code-analysis/code-reading-notes.md)를 읽는다.
 
-## Progress as of November 16, 2026
+## 2026년 11월 16일 기준 진행 상황
 
-- Completed a first reading of the prior thesis and summarized Chapters 1–6.
-- Reviewed how HwGauge collects hardware metrics and associates power readings with inference request intervals.
-- Built and ran the HwGauge system collector in a local copy under WSL. Verified that it writes memory metrics to CSV. Reproducing inference energy measurements and the TCES experiments remains pending.
-- Began exploring how different worker processing speeds affect TCES request assignment and latency. Further experiments depend on access to the original scheduler code and suitable hardware.
+- 선행 논문을 한 번 다 읽고 1\~6장을 정리했다.
+- HwGauge가 하드웨어 지표를 수집하고 전력 값을 추론 요청 구간과 연결하는 방식을 분석했다.
+- WSL의 로컬 사본에서 HwGauge 시스템 수집기를 빌드하고 실행했다. 메모리 지표가 CSV로 기록되는 것을 확인했다. 추론 에너지 측정과 TCES 실험 재현은 아직 하지 않았다.
+- 워커의 처리 속도 차이가 TCES의 요청 배정과 지연에 어떤 영향을 주는지 살펴보기 시작했다. 추가 실험은 원본 스케줄러 코드와 알맞은 하드웨어를 확보해야 할 수 있다.

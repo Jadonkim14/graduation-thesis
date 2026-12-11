@@ -1,6 +1,6 @@
 # 实验 1 计划书：主从节点通信与 CPU 推理
 
-编写日期 2026-12-10 · [한국어](plan.md)
+编写日期 2026-12-10 · 本文由 AI 从韩文原文翻译 · [한국어](plan.md)
 
 ## 1. 背景
 
@@ -55,10 +55,10 @@
 
 ## 5. 运行环境与功率测量方式
 
-CPC 要求含真实服务器的站点必须配置功率测量（`measurement`）（`src/cpc/config.py` 第 504~511 行）。CPU 从节点需要 ipmi（BMC）或 rapl（CPU·内存）传感器，但根据使用手册第 7 章，WSL2 中只有 nvml 可用。因此运行环境确定如下：
+CPC 要求含真实服务器的站点必须配置功率测量（`measurement`）（`src/cpc/config.py` 第 504\~511 行）。CPU 从节点需要 ipmi（BMC）或 rapl（CPU·内存）传感器，但根据使用手册第 7 章，WSL2 中只有 nvml 可用。因此运行环境确定如下：
 
 - 可以使用裸金属 Linux 服务器（支持 RAPL 或 IPMI）时：从节点直接使用文档中的 CPU 站点栈（`docker-compose.cpu.yml`）与 RAPL/IPMI 传感器。
-- 无法使用时：在笔记本的 WSL2 中同时运行主节点与从节点，从节点按照 CPC 离线冒烟测试的做法，接入基于 command 传感器的模拟功率计（固定值）（参考 `scripts/smoke_test.py` 第 52~53 行、第 149~152 行）。此时去掉 compose 中的 `/dev/ipmi0`·powercap 挂载，或不用 compose 而直接运行 `cpc site`。
+- 无法使用时：在笔记本的 WSL2 中同时运行主节点与从节点，从节点按照 CPC 离线冒烟测试的做法，接入基于 command 传感器的模拟功率计（固定值）（参考 `scripts/smoke_test.py` 第 52\~53 行、第 149\~152 行）。此时去掉 compose 中的 `/dev/ipmi0`·powercap 挂载，或不用 compose 而直接运行 `cpc site`。
 
 使用模拟功率计时的原则：
 
@@ -155,7 +155,7 @@ docker rm -f cpc-llm-test
    ```bash
    cd ~/cpc-platform
    python examples/datasets/cn_grid/convert.py --start 2026-01-01 --end 2027-01-01
-   python examples/datasets/azure_llm.py --variant 2023-conv --zero-output fail
+   python examples/datasets/azure_llm.py --variant 2024-conv --zero-output fail
    cpc check -s deploy/cloud/control-stack/scenario.yaml    # "Scenario check passed"
    ```
 5. 启动：`docker compose up -d`
@@ -210,6 +210,8 @@ curl -i http://<主节点>:8080/v1/chat/completions -H "Content-Type: applicatio
 
 ### 步骤 5. 收集记录与清理
 
+运行记录（[notes-zh.md](notes-zh.md)）中把本步骤合并到步骤 6。
+
 从节点：
 
 ```bash
@@ -220,9 +222,13 @@ curl -s http://<从节点>:9100/state > site-state.json
 
 主节点：复制 `control-stack/logs/gateway.jsonl`、`controller.jsonl`，并执行 `curl -s http://<主节点>:8080/state > gateway-state.json`。
 
+实际上没有这些日志文件，因此改用 `docker logs` 和 `/state` 获取（notes-zh.md 6-2）。
+
 清理：从节点 `docker compose -f docker-compose.cpu.yml down`，主节点 `docker compose down`。
 
 ### 步骤 6. 部署检查
+
+运行记录（notes-zh.md）中与步骤 5 一起合并为步骤 6。
 
 在主节点的 `control-stack/` 中：
 
@@ -253,6 +259,8 @@ python3 ../../../scripts/smoke_test.py --external -e endpoints.yaml -s scenario.
 | `results/<日期>/` | curl 响应（含响应头）、`site-agent.log`、`llm-0.log`、`gateway.jsonl`、`/state` JSON、`cpc sensors` 输出 |
 
 管理令牌、服务器地址、个人信息不提交。
+
+运行后的整理：没有创建 `config/` 和 `results/` 文件夹。记录只保留在笔记本上，主要数值已抄录到 notes.md。
 
 ## 10. 风险与对策
 

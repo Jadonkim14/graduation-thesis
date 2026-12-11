@@ -55,10 +55,10 @@
 
 ## 5. 실행 환경과 전력 측정 방식
 
-CPC는 실제 서버 사이트에 전력 측정 설정(`measurement`)을 필수로 요구한다(`src/cpc/config.py` 504~511행). CPU 워커는 ipmi(BMC) 또는 rapl(CPU·메모리) 센서가 필요하지만, 안내서 7장에 따르면 WSL2에서는 nvml만 쓸 수 있다. 그래서 실행 환경을 다음과 같이 정한다.
+CPC는 실제 서버 사이트에 전력 측정 설정(`measurement`)을 필수로 요구한다(`src/cpc/config.py` 504\~511행). CPU 워커는 ipmi(BMC) 또는 rapl(CPU·메모리) 센서가 필요하지만, 안내서 7장에 따르면 WSL2에서는 nvml만 쓸 수 있다. 그래서 실행 환경을 다음과 같이 정한다.
 
 - 베어메탈 Linux 서버(RAPL 또는 IPMI 사용 가능)를 쓸 수 있는 경우: 워커는 문서의 CPU 사이트 스택(`docker-compose.cpu.yml`)과 RAPL/IPMI 센서를 그대로 쓴다.
-- 쓸 수 없는 경우: 노트북 WSL2에서 마스터와 워커를 함께 실행하고, 워커에는 CPC 오프라인 스모크 테스트와 같은 방식으로 command 센서 기반 가짜 전력계(고정값)를 붙인다(`scripts/smoke_test.py` 52~53행, 149~152행 참고). 이때 compose의 `/dev/ipmi0`·powercap 연결은 빼거나, compose 대신 `cpc site`를 직접 실행한다.
+- 쓸 수 없는 경우: 노트북 WSL2에서 마스터와 워커를 함께 실행하고, 워커에는 CPC 오프라인 스모크 테스트와 같은 방식으로 command 센서 기반 가짜 전력계(고정값)를 붙인다(`scripts/smoke_test.py` 52\~53행, 149\~152행 참고). 이때 compose의 `/dev/ipmi0`·powercap 연결은 빼거나, compose 대신 `cpc site`를 직접 실행한다.
 
 가짜 전력계를 쓸 때의 원칙:
 
@@ -155,7 +155,7 @@ docker rm -f cpc-llm-test
    ```bash
    cd ~/cpc-platform
    python examples/datasets/cn_grid/convert.py --start 2026-01-01 --end 2027-01-01
-   python examples/datasets/azure_llm.py --variant 2023-conv --zero-output fail
+   python examples/datasets/azure_llm.py --variant 2024-conv --zero-output fail
    cpc check -s deploy/cloud/control-stack/scenario.yaml    # "Scenario check passed"
    ```
 5. 기동: `docker compose up -d`
@@ -210,6 +210,8 @@ curl -i http://<마스터>:8080/v1/chat/completions -H "Content-Type: applicatio
 
 ### 단계 5. 기록 수집과 정리
 
+실행 기록([notes.md](notes.md))에서는 이 단계를 단계 6으로 묶었다.
+
 워커:
 
 ```bash
@@ -220,9 +222,13 @@ curl -s http://<워커>:9100/state > site-state.json
 
 마스터: `control-stack/logs/gateway.jsonl`, `controller.jsonl`을 복사하고 `curl -s http://<마스터>:8080/state > gateway-state.json`.
 
+실제로는 이 로그 파일이 없어서 `docker logs`와 `/state`로 받았다(notes.md 6-2).
+
 정리: 워커 `docker compose -f docker-compose.cpu.yml down`, 마스터 `docker compose down`.
 
 ### 단계 6. 배치 점검
+
+실행 기록(notes.md)에서는 단계 5와 함께 단계 6으로 묶었다.
 
 마스터의 `control-stack/`에서:
 
@@ -253,6 +259,8 @@ python3 ../../../scripts/smoke_test.py --external -e endpoints.yaml -s scenario.
 | `results/<날짜>/` | curl 응답(헤더 포함), `site-agent.log`, `llm-0.log`, `gateway.jsonl`, `/state` JSON, `cpc sensors` 출력 |
 
 관리 토큰, 서버 주소, 개인 정보는 커밋하지 않는다.
+
+실행 후 정리: `config/`와 `results/` 폴더는 만들지 않았다. 기록은 노트북에만 두고 주요 값은 notes.md에 옮겼다.
 
 ## 10. 위험과 대응
 
