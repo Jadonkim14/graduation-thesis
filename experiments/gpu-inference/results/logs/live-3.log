@@ -1,0 +1,6 @@
+[cpc live] replaying the workload for 100 s (sampling every 10 s) ...
+Experiment finished: routing nearest, capacity reactive, 100 s
+  requests: arrived 743, served 743, rejected by sites 0, failed 0
+  SLO attainment 35.94%; TTFT P50 4.173 s, P99 7.240 s
+  facility energy 0.006 kWh (IT 0.005 kWh), cost 0.01 CNY, carbon 0.00 kg, 0.01 Wh per request
+Result written to /mnt/workspace/exp2/results/live-3/
