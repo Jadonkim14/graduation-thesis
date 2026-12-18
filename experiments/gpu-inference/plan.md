@@ -136,12 +136,6 @@ curl -s http://127.0.0.1:8000/v1/chat/completions -H "Content-Type: application/
 - 한 GPU에 vLLM 두 개를 올리는 방식은 CPC 설정 검사가 막아서 쓸 수 없다.
 - 논문에 쓸 결과가 필요해지면 실제 GPU 여러 장으로 다시 실험한다. 그때 쓸 곳은 학교 GPU 서버, 클라우드 GPU VM, CloudLab 등을 선배와 정한다.
 
-## 7. 선배에게 물을 것 (실험 2)
-
-1. GPU 한 장(DSW, Docker 없을 수 있음)으로 하는 이번 단계 범위가 괜찮은지.
-2. 확장/축소를 진짜 서버 1대 + 모의 서버 1대로 확인해도 되는지, 논문용 실험을 할 때 GPU 수와 학교 서버 사용 가능 여부.
-3. 경로 B(cpc up, 논리 스위치)로 해도 라우팅 확인으로 인정되는지.
-
 ## 참고
 
 - PAI 무료 체험 안내: https://help.aliyun.com/zh/pai/getting-started/free-trial-guide

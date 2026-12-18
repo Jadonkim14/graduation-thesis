@@ -138,12 +138,6 @@ curl -s http://127.0.0.1:8000/v1/chat/completions -H "Content-Type: application/
 - 在一张 GPU 上放两个 vLLM 的方式会被 CPC 配置检查拦住，不能用。
 - 如果需要论文用的结果，就用真实的多张 GPU 重新实验。届时用学校 GPU 服务器、云 GPU VM、CloudLab 等中的哪一种，与学长商定。
 
-## 7. 要问学长的问题（实验 2）
-
-1. 用单张 GPU（DSW，可能没有 Docker）做的这一步范围是否合适。
-2. 扩缩容用一台真实服务器 + 一台模拟服务器来确认是否可以，做论文实验时 GPU 数量以及能否使用学校服务器。
-3. 用路径 B（cpc up，逻辑开关）做，是否也算完成了路由确认。
-
 ## 参考
 
 - PAI 免费试用说明：https://help.aliyun.com/zh/pai/getting-started/free-trial-guide
