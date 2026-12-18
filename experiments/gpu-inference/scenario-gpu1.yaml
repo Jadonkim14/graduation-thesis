@@ -1,0 +1,57 @@
+# 실험 2 시나리오: GPU 사이트 1개(실제 A10 한 장), 경로 B(Docker 없음)
+# 서버 유형의 표 값은 임시 값이다. 0 점유 쪽 숫자만 단계 3 측정값에서 가져왔다.
+name: gpu-1real
+
+clock:
+  start: "2026-07-15T08:00:00+08:00"
+  speedup: 1
+
+sources:
+  - {id: east, name: Shanghai, lat: 31.23, lon: 121.47, share: 1.0}
+
+node_profiles:
+  gpu-server:
+    description: single A10 server (illustrative; idle 55 W with model loaded, about 8 ms per token at low load measured)
+    slots: 32
+    power_w: [[0, 55], [0.25, 110], [1, 150]]
+    tpot_s: [[0, 0.008], [1, 0.03]]
+    prefill_tokens_per_s: 8000
+    boot_s: 60
+
+sites:
+  - id: gpu1
+    name: DSW A10 (real server)
+    region: shanghai
+    lat: 31.15
+    lon: 121.12
+    pue: 1.25
+    pools:
+      - id: gpu
+        profile: gpu-server
+        backend: openai
+        upstreams: [{id: gpu1-vllm0, url: "http://127.0.0.1:8000", gpu_indices: [0], max_inflight: 32}]
+    measurement: {sensors: [{type: nvml}], host: excluded}
+
+network:
+  emulate_wan: false
+  default_source: east
+
+grid:
+  price:  {dataset: "${CPC_DATA_DIR}/cn-grid-2026", signal: price}
+  carbon: {dataset: "${CPC_DATA_DIR}/cn-grid-2026", signal: carbon_intensity}
+
+workload:
+  dataset: "${CPC_DATA_DIR}/azure-llm-2024-conv"
+  start_s: 230400
+  duration_s: 86400
+  rate_scale: 0.05
+  seed: 1
+
+slo:
+  ttft_s: 2.0
+  tpot_s: 0.15
+
+scheduler:
+  routing:  {policy: nearest}
+  capacity: {policy: reactive, params: {target_util: 0.6}}
+  control_interval_s: 30
