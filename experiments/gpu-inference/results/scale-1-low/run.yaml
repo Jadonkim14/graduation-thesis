@@ -1,0 +1,136 @@
+platform: cpc-platform 0.4.2
+python: 3.12.3
+created: '2026-12-18T02:20:59+00:00'
+name: scale-1-low
+mode: live
+duration_s: 60.0
+sample_s: 10.0
+endpoints:
+  grid: http://127.0.0.1:9000
+  gateway: http://127.0.0.1:8080
+  controller: http://127.0.0.1:9300
+  sites:
+    gpu1: http://127.0.0.1:9101
+routing: nearest
+capacity: reactive
+scenario:
+  name: gpu-1real
+  clock:
+    start: '2026-07-15T08:00:00+08:00'
+    speedup: 1.0
+  sources:
+  - id: east
+    name: Shanghai
+    lat: 31.23
+    lon: 121.47
+    share: 1.0
+  node_profiles:
+    gpu-server:
+      description: single A10 server (illustrative; idle 55 W with model loaded, about
+        8 ms per token at low load measured)
+      slots: 32
+      power_w:
+      - - 0.0
+        - 55.0
+      - - 0.25
+        - 110.0
+      - - 1.0
+        - 150.0
+      tpot_s:
+      - - 0.0
+        - 0.008
+      - - 1.0
+        - 0.03
+      prefill_tokens_per_s: 8000.0
+      boot_s: 60.0
+      off_w: 0.0
+      cap_min_ratio: 0.5
+      cap_perf_exponent: 0.4
+  sites:
+  - id: gpu1
+    name: DSW A10 (real server)
+    region: shanghai
+    lat: 31.15
+    lon: 121.12
+    pue: 1.25
+    pools:
+    - id: gpu
+      profile: gpu-server
+      backend: openai
+      count: 0
+      upstreams:
+      - id: gpu1-vllm0
+        url: http://127.0.0.1:8000
+        gpu_indices:
+        - 0
+        devices: []
+        container: null
+        max_inflight: 32
+        ready_path: /health
+    - id: emu
+      profile: gpu-server
+      backend: emulated
+      count: 1
+      upstreams: []
+    measurement:
+      sensors:
+      - type: nvml
+      host: excluded
+    min_active: 1
+    grid_cap_kw: null
+    scheduler:
+      dispatch:
+        policy: least_loaded
+        params: {}
+      power:
+        policy: ordered
+        params: {}
+  network:
+    base_ms: 4.0
+    route_factor: 1.5
+    km_per_ms: 200.0
+    emulate_wan: false
+    default_source: east
+  grid:
+    price:
+      dataset: ${CPC_DATA_DIR}/cn-grid-2026
+      signal: price
+      regions: {}
+    carbon:
+      dataset: ${CPC_DATA_DIR}/cn-grid-2026
+      signal: carbon_intensity
+      regions: {}
+    extras: []
+    dr_events: []
+  workload:
+    dataset: ${CPC_DATA_DIR}/azure-llm-2024-conv
+    attributes: []
+    start_s: 230400.0
+    duration_s: 86400.0
+    time_scale: 1.0
+    rate_scale: 0.02
+    seed: 1
+  slo:
+    ttft_s: 2.0
+    tpot_s: 0.15
+  scheduler:
+    routing:
+      policy: nearest
+      params: {}
+    capacity:
+      policy: reactive
+      params:
+        target_util: 0.6
+    control_interval_s: 30.0
+    sim_control_interval_s: 300.0
+    carbon_price_per_kg: 0.1
+    queue_limit_per_slot: 4.0
+    rate_window_s: 60.0
+    retry:
+      max_attempts: 3
+      retry_on:
+      - overloaded
+      - connect_error
+    state_refresh_s: 1.0
+    state_stale_s: 5.0
+    stream_idle_timeout_s: 120.0

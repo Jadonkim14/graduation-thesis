@@ -1,0 +1,72 @@
+name: scale-3-low
+created: '2026-12-18T02:26:12+00:00'
+cpc:
+  kind: run_result
+  profile: 1
+  run: run.yaml
+  workload: azure-llm-2024-conv@dataset-llm-2024
+  grid:
+    price: cn-grid-2026@2026-01-01_2027-01-01:price
+    carbon: cn-grid-2026@2026-01-01_2027-01-01:carbon_intensity
+resources:
+- name: requests
+  type: table
+  path: requests.parquet
+  format: parquet
+  schema:
+    fields:
+    - name: arrival_s
+      type: number
+    - name: source
+      type: string
+    - name: site
+      type: string
+    - name: server
+      type: string
+    - name: status
+      type: string
+    - name: route_reason
+      type: string
+    - name: input_tokens
+      type: integer
+    - name: output_tokens
+      type: integer
+    - name: ttft_s
+      type: number
+    - name: e2e_s
+      type: number
+    - name: tpot_s
+      type: number
+    - name: slo_ok
+      type: boolean
+- name: timeseries
+  type: table
+  path: timeseries.csv
+  format: csv
+  schema:
+    fields:
+    - name: t_h
+      type: number
+    - name: time
+      type: string
+    - name: gpu1_it_kw
+      type: number
+    - name: gpu1_nodes
+      type: number
+    - name: gpu1_rps
+      type: number
+    - name: gpu1_price
+      type: number
+    - name: gpu1_carbon
+      type: number
+    - name: gpu1_cap_kw
+      type: number
+- name: summary
+  path: summary.json
+  format: json
+- name: decisions
+  path: decisions.jsonl
+  format: jsonl
+- name: run
+  path: run.yaml
+  format: yaml

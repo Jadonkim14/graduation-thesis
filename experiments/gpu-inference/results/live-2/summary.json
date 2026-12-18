@@ -1,0 +1,60 @@
+{
+  "mode": "live",
+  "duration_s": 100.0,
+  "workload": {
+    "ref": "azure-llm-2024-conv@dataset-llm-2024",
+    "requests": 915471,
+    "duration_s": 86399.9,
+    "mean_rps": 10.596,
+    "input_tokens_mean": 1648.3,
+    "output_tokens_mean": 102.2,
+    "origin": "2024-05-14T16:00:00.001163+00:00",
+    "attributes": [],
+    "window_s": [
+      230400.0,
+      316800.0
+    ],
+    "time_scale": 1.0,
+    "rate_scale": 0.2
+  },
+  "grid": {
+    "price": "cn-grid-2026@2026-01-01_2027-01-01:price",
+    "carbon": "cn-grid-2026@2026-01-01_2027-01-01:carbon_intensity"
+  },
+  "currency": "CNY",
+  "rps": 14.67,
+  "arrived": 1467,
+  "served": 842,
+  "rejected": 625,
+  "failed": 0,
+  "slo_attainment": 0.06294536817102138,
+  "ttft_p50_s": 16.76499909949996,
+  "ttft_p99_s": 19.578731581000003,
+  "e2e_p50_s": 18.75031807000005,
+  "it_kwh": 0.005056,
+  "facility_kwh": 0.006321,
+  "cost": 0.007964,
+  "carbon_kg": 0.003626,
+  "wh_per_request": 0.0075,
+  "sites": {
+    "gpu1": {
+      "it_kwh": 0.005056,
+      "facility_kwh": 0.006321,
+      "cost": 0.007964,
+      "carbon_kg": 0.003626,
+      "requests": 842
+    }
+  },
+  "route_reasons": {
+    "nearest": 51,
+    "overflow_wait_exceeded": 791
+  },
+  "skipped_cycles": {},
+  "signal_coverage": 1.0,
+  "energy_coverage": {
+    "gpu1": 1.0
+  },
+  "missing_state_intervals": {},
+  "routing": "nearest",
+  "capacity": "reactive"
+}
